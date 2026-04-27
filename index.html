@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>AP Microeconomics Study Lab</title>
+  <style>
+    :root {
+      --bg: #071013;
+      --panel: #101a20;
+      --panel-2: #15242c;
+      --text: #edf7f5;
+      --muted: #9db0b4;
+      --line: rgba(255,255,255,.1);
+      --accent: #2dd4bf;
+      --accent-2: #f5c542;
+      --good: #49d17d;
+      --bad: #ff6b6b;
+      --warn: #ffb86b;
+      --demand: #6ee7f9;
+      --supply: #fb7185;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 16px;
+      --nav-width: 290px;
+    }
+    [data-theme="light"] {
+      --bg: #f5f8fb;
+      --panel: #ffffff;
+      --panel-2: #edf4f7;
+      --text: #132027;
+      --muted: #5b6c72;
+      --line: rgba(19,32,39,.12);
+      --shadow: 0 18px 45px rgba(24,50,60,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(45,212,191,.18), transparent 32rem),
+        linear-gradient(135deg, rgba(245,197,66,.08), transparent 26rem),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    button, input, select, textarea { font: inherit; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--panel-2);
+      padding: .74rem .9rem;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    button:hover { transform: translateY(-1px); background: rgba(45,212,191,.17); }
+    button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .primary { background: linear-gradient(135deg, var(--accent), #32a9ff); color: #031113; font-weight: 800; }
+    .danger { background: rgba(255,107,107,.18); color: #ffd1d1; }
+    .ghost { background: transparent; border: 1px solid var(--line); }
+    .app { display: grid; grid-template-columns: var(--nav-width) 1fr; min-height: 100vh; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 1.1rem;
+      border-right: 1px solid var(--line);
+      background: rgba(7,16,19,.78);
+      backdrop-filter: blur(16px);
+      z-index: 20;
+      overflow-y: auto;
+    }
+    [data-theme="light"] .sidebar { background: rgba(245,248,251,.86); }
+    .brand { display: flex; gap: .75rem; align-items: center; margin-bottom: 1rem; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      display: grid; place-items: center;
+      color: #031113; font-weight: 900;
+      background: conic-gradient(from 120deg, var(--accent), #7dd3fc, var(--accent-2), var(--accent));
+      box-shadow: var(--shadow);
+    }
+    .brand h1 { font-size: 1.02rem; margin: 0; line-height: 1.1; }
+    .brand span { color: var(--muted); font-size: .78rem; }
+    .nav { display: grid; gap: .35rem; }
+    .nav button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      justify-content: flex-start;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: .72rem .78rem;
+    }
+    .nav button.active, .nav button:hover { color: var(--text); background: rgba(45,212,191,.12); }
+    .side-actions { display: grid; gap: .55rem; margin-top: 1rem; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7,16,19,.72);
+      backdrop-filter: blur(16px);
+    }
+    [data-theme="light"] .topbar { background: rgba(245,248,251,.84); }
+    .hamburger { display: none; }
+    .search { position: relative; flex: 1; max-width: 560px; }
+    .search input, .field input, .field select, textarea {
+      width: 100%;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .78rem .9rem;
+      outline: none;
+    }
+    .search input:focus, .field input:focus, .field select:focus { border-color: rgba(45,212,191,.65); box-shadow: 0 0 0 4px rgba(45,212,191,.12); }
+    main { min-width: 0; }
+    .content { padding: 1.35rem; max-width: 1500px; margin: 0 auto; }
+    .view { display: none; animation: fade .22s ease; }
+    .view.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    .crumbs { color: var(--muted); font-size: .86rem; margin-bottom: 1rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 1rem;
+      align-items: stretch;
+      margin-bottom: 1rem;
+    }
+    .hero-panel, .card, .stat, .lesson-block, .quiz-shell, .modal-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.035), transparent), var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-panel { padding: 1.4rem; overflow: hidden; position: relative; }
+    .hero-panel h2 { font-size: clamp(1.7rem, 4vw, 3.4rem); line-height: 1; margin: .25rem 0 .8rem; letter-spacing: 0; }
+    .hero-panel p { color: var(--muted); max-width: 64ch; line-height: 1.55; margin: 0 0 1rem; }
+    .hero-actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+    .stat { padding: 1rem; }
+    .stat strong { display: block; font-size: 1.55rem; }
+    .stat span { color: var(--muted); font-size: .86rem; }
+    .grid { display: grid; gap: 1rem; }
+    .unit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 1rem; position: relative; overflow: hidden; }
+    .unit-card { animation: liftIn .42s ease both; }
+    .unit-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--unit-color, var(--accent));
+    }
+    @keyframes liftIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .card h3, .card h4 { margin: .15rem 0 .55rem; }
+    .muted { color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      gap: .35rem;
+      align-items: center;
+      padding: .32rem .55rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .row { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    .progress {
+      height: 10px;
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: .7rem 0;
+    }
+    .progress > i {
+      display: block;
+      width: var(--p, 0%);
+      height: 100%;
+      background: linear-gradient(90deg, var(--unit-color, var(--accent)), var(--accent-2));
+      border-radius: inherit;
+    }
+    .section-title { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin: 1.25rem 0 .75rem; }
+    .section-title h2 { margin: 0; }
+    .lesson-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1rem; }
+    .unit-tabs { position: sticky; top: 86px; align-self: start; display: grid; gap: .45rem; }
+    .unit-tabs button { text-align: left; border-left: 4px solid transparent; }
+    .unit-tabs button.active { border-left-color: var(--unit-color); background: rgba(45,212,191,.12); }
+    .lesson-block { padding: 1rem; margin-bottom: 1rem; }
+    .lesson-block h3 { margin-top: 0; }
+    .lesson-block li { margin: .45rem 0; line-height: 1.5; }
+    .term-grid, .formula-grid, .graph-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .term-card { cursor: pointer; }
+    .term-card:hover { transform: translateY(-2px); }
+    .formula { font-size: 1.05rem; font-weight: 800; color: var(--accent-2); }
+    .graph-card svg {
+      width: 100%;
+      height: auto;
+      min-height: 230px;
+      background: rgba(0,0,0,.13);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .axis { stroke: var(--muted); stroke-width: 2; marker-end: url(#arrow); }
+    .curve-demand { stroke: var(--demand); stroke-width: 3; fill: none; }
+    .curve-supply { stroke: var(--supply); stroke-width: 3; fill: none; }
+    .curve-alt { stroke: var(--accent-2); stroke-width: 3; fill: none; }
+    .graph-text { fill: var(--text); font-size: 13px; font-weight: 700; }
+    .shade-blue { fill: rgba(110,231,249,.22); }
+    .shade-red { fill: rgba(251,113,133,.22); }
+    .shade-yellow { fill: rgba(245,197,66,.24); }
+    .quiz-shell { padding: 1rem; }
+    .setup-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .8rem; }
+    .field label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .35rem; }
+    .answer-list { display: grid; gap: .65rem; margin: 1rem 0; }
+    .answer {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .7rem;
+      align-items: start;
+    }
+    .answer.correct { background: rgba(73,209,125,.15); border-color: rgba(73,209,125,.55); }
+    .answer.wrong { background: rgba(255,107,107,.14); border-color: rgba(255,107,107,.55); }
+    .feedback {
+      padding: .9rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      margin: .75rem 0;
+    }
+    .timer { font-variant-numeric: tabular-nums; font-weight: 900; color: var(--accent-2); }
+    .flashcard {
+      min-height: 230px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.2rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flashcard strong { font-size: 1.45rem; }
+    .history-item { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: center; }
+    .kbd { padding: .15rem .35rem; border: 1px solid var(--line); border-radius: 6px; background: rgba(255,255,255,.06); color: var(--muted); font-size: .78rem; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(0,0,0,.58);
+      z-index: 50;
+    }
+    .modal.active { display: grid; }
+    .modal-card { width: min(720px, 100%); padding: 1rem; max-height: 86vh; overflow: auto; }
+    .command-list { display: grid; gap: .45rem; margin-top: .75rem; }
+    .command-list button { text-align: left; }
+    .confetti {
+      position: fixed;
+      width: 9px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confetti 1.7s ease-out forwards;
+    }
+    @keyframes confetti { to { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+    .compact .card, .compact .lesson-block, .compact .quiz-shell { padding: .75rem; }
+    .compact .content { padding: .8rem; }
+    .focus .sidebar, .focus .topbar .search, .focus .topbar .row, .focus .hamburger { display: none; }
+    .focus .app { grid-template-columns: 1fr; }
+    .focus .topbar { justify-content: center; }
+    .focus-exit { display: none; }
+    .focus .focus-exit { display: inline-flex; }
+    .empty { padding: 2rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
+    @media (max-width: 1050px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        transform: translateX(-105%);
+        transition: transform .2s ease;
+        width: min(88vw, 320px);
+      }
+      .sidebar.open { transform: none; }
+      .hamburger { display: inline-flex; }
+      .hero, .lesson-layout, .unit-grid, .two, .three, .term-grid, .formula-grid, .graph-grid { grid-template-columns: 1fr; }
+      .unit-tabs { position: static; grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .setup-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (max-width: 620px) {
+      .topbar { padding: .75rem; }
+      .search { display: none; }
+      .setup-grid, .stats-grid { grid-template-columns: 1fr; }
+      .unit-tabs { grid-template-columns: 1fr; }
+      button { padding: .68rem .78rem; }
+      .hero-panel h2 { font-size: 2rem; }
+    }
+    @media print {
+      body { background: white; color: black; }
+      .sidebar, .topbar, .hero-actions, .no-print { display: none !important; }
+      .app { display: block; }
+      .view { display: block !important; page-break-after: always; }
+      .card, .lesson-block, .hero-panel, .quiz-shell { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">µ</div>
+        <div><h1>AP Micro Study Lab</h1><span>Units 1-6, offline</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="side-actions">
+        <button class="primary" data-action="smartQuiz">⚡ Smart quiz</button>
+        <button class="ghost" data-action="toggleTheme">◐ Dark / light</button>
+        <button class="ghost" data-action="toggleCompact">▤ Compact mode</button>
+        <button class="ghost" data-action="toggleFocus">◎ Focus mode</button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <button class="hamburger ghost" id="menuBtn">☰</button>
+        <button class="focus-exit primary" data-action="toggleFocus">Exit focus mode</button>
+        <div class="search">
+          <input id="globalSearch" type="search" placeholder="Search terms, formulas, topics...  /">
+        </div>
+        <div class="row">
+          <span class="pill" id="streakPill">🔥 0 day streak</span>
+          <button class="ghost" data-action="openCommand">⌘K</button>
+        </div>
+      </header>
+      <div class="content">
+        <div class="crumbs" id="crumbs">Home Dashboard</div>
+        <section class="view active" id="homeView"></section>
+        <section class="view" id="lessonsView"></section>
+        <section class="view" id="termsView"></section>
+        <section class="view" id="formulasView"></section>
+        <section class="view" id="graphsView"></section>
+        <section class="view" id="quizView"></section>
+        <section class="view" id="examView"></section>
+        <section class="view" id="mistakesView"></section>
+        <section class="view" id="progressView"></section>
+        <section class="view" id="flashcardsView"></section>
+        <section class="view" id="historyView"></section>
+        <section class="view" id="dailyView"></section>
+        <section class="view" id="cheatView"></section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="termModal"><div class="modal-card" id="termModalBody"></div></div>
+  <div class="modal" id="commandModal"><div class="modal-card">
+    <div class="row between"><h2 style="margin:0">Command Palette</h2><button class="ghost" data-action="closeModals">×</button></div>
+    <input id="commandSearch" type="search" placeholder="Type a page, unit, quiz, graph, or formula..." style="margin-top:1rem">
+    <div class="command-list" id="commandList"></div>
+  </div></div>
+
+  <script>
+  "use strict";
+
+  const STORE_KEY = "apMicroStudyLab:v1";
+  const unitColors = ["#2dd4bf", "#6ee7f9", "#f5c542", "#fb7185", "#a78bfa", "#49d17d"];
+  const pages = [
+    ["home", "⌂", "Home Dashboard"], ["lessons", "▣", "Unit Lessons"], ["terms", "◇", "Key Terms"],
+    ["formulas", "ƒ", "Formula Sheet"], ["graphs", "⌁", "Graph Guide"], ["quiz", "?", "Practice Quizzes"],
+    ["exam", "★", "Final Review Exam"], ["flashcards", "▢", "Flashcards"], ["daily", "☼", "Daily Review"],
+    ["mistakes", "!", "Mistakes Review"], ["history", "◷", "Quiz History"], ["progress", "▥", "Progress Tracker"],
+    ["cheat", "⇩", "Cheat Sheet"]
+  ];
+
+  const units = [
+    { id: 1, title: "Basic Economic Concepts", short: "Scarcity, opportunity cost, PPCs, comparative advantage, and marginal thinking.",
+      topics: ["scarcity", "opportunity cost", "PPC", "comparative advantage", "absolute advantage", "specialization", "trade", "marginal analysis", "economic systems", "incentives"],
+      terms: ["Scarcity","Opportunity Cost","Production Possibilities Curve","Efficiency","Inefficiency","Unattainable Point","Comparative Advantage","Absolute Advantage","Specialization","Terms of Trade","Marginal Analysis","Marginal Benefit","Marginal Cost","Ceteris Paribus","Incentive","Positive Statement","Normative Statement","Resource","Land","Labor","Capital","Entrepreneurship","Product Market","Factor Market","Circular Flow"],
+      numbers: [12, 8, 4, 6, 10] },
+    { id: 2, title: "Supply and Demand", short: "Markets, equilibrium, elasticity, controls, taxes, subsidies, and surplus.",
+      topics: ["demand", "supply", "equilibrium", "elasticity", "price ceiling", "price floor", "tax", "subsidy", "consumer surplus", "producer surplus"],
+      terms: ["Demand","Quantity Demanded","Law of Demand","Demand Shifter","Supply","Quantity Supplied","Law of Supply","Supply Shifter","Equilibrium","Shortage","Surplus","Price Ceiling","Price Floor","Binding Control","Price Elasticity of Demand","Price Elasticity of Supply","Total Revenue Test","Cross-Price Elasticity","Income Elasticity","Normal Good","Inferior Good","Consumer Surplus","Producer Surplus","Tax Incidence","Deadweight Loss"],
+      numbers: [20, 12, 16, 8, 4] },
+    { id: 3, title: "Production, Cost, and Perfect Competition", short: "Short-run production, cost curves, profit maximization, shutdown, and long-run entry.",
+      topics: ["fixed cost", "variable cost", "marginal cost", "average total cost", "marginal product", "perfect competition", "profit maximization", "shutdown rule", "long-run equilibrium", "allocative efficiency"],
+      terms: ["Total Product","Marginal Product","Diminishing Marginal Returns","Fixed Cost","Variable Cost","Total Cost","Marginal Cost","Average Fixed Cost","Average Variable Cost","Average Total Cost","Economies of Scale","Diseconomies of Scale","Perfect Competition","Price Taker","Marginal Revenue","Profit Maximization","Economic Profit","Normal Profit","Shutdown Rule","Break-Even Point","Short Run","Long Run","Allocative Efficiency","Productive Efficiency","Entry and Exit"],
+      numbers: [100, 40, 60, 20, 10] },
+    { id: 4, title: "Imperfect Competition", short: "Monopoly, price discrimination, monopolistic competition, oligopoly, and game theory.",
+      topics: ["monopoly", "barriers to entry", "price discrimination", "monopolistic competition", "oligopoly", "game theory", "dominant strategy", "collusion", "natural monopoly", "antitrust"],
+      terms: ["Imperfect Competition","Market Power","Monopoly","Barrier to Entry","Natural Monopoly","Patent","Price Maker","Price Discrimination","Monopolistic Competition","Product Differentiation","Excess Capacity","Oligopoly","Interdependence","Collusion","Cartel","Game Theory","Payoff Matrix","Dominant Strategy","Nash Equilibrium","Prisoner's Dilemma","Concentration Ratio","Antitrust Policy","Lerner Index","Deadweight Loss","Regulation"],
+      numbers: [50, 30, 20, 70, 10] },
+    { id: 5, title: "Factor Markets", short: "Derived demand, marginal revenue product, labor supply, wage setting, and monopsony.",
+      topics: ["derived demand", "MRP", "MRC", "labor demand", "labor supply", "wage", "monopsony", "least-cost rule", "profit-max hiring", "human capital"],
+      terms: ["Factor Market","Derived Demand","Marginal Product of Labor","Marginal Revenue Product","Marginal Resource Cost","Labor Demand","Labor Supply","Wage","Human Capital","Compensating Differential","Least-Cost Rule","Profit-Maximizing Hiring","Substitution Effect","Output Effect","Monopsony","Union","Minimum Wage","Economic Rent","Capital Market","Land Market","Resource Supply","Resource Demand","Productivity","Marginal Productivity Theory","Factor Income"],
+      numbers: [25, 15, 10, 18, 5] },
+    { id: 6, title: "Market Failure and Role of Government", short: "Externalities, public goods, information problems, taxes, subsidies, and government correction.",
+      topics: ["externality", "public good", "free rider", "common resource", "asymmetric information", "Pigouvian tax", "subsidy", "property rights", "Coase theorem", "government failure"],
+      terms: ["Market Failure","Externality","Negative Externality","Positive Externality","Marginal Social Cost","Marginal Social Benefit","Marginal Private Cost","Marginal Private Benefit","Pigouvian Tax","Corrective Subsidy","Public Good","Private Good","Club Good","Common Resource","Nonrival","Nonexcludable","Free-Rider Problem","Tragedy of the Commons","Asymmetric Information","Adverse Selection","Moral Hazard","Property Rights","Coase Theorem","Government Failure","Cost-Benefit Analysis"],
+      numbers: [30, 18, 12, 8, 6] }
+  ].map((u, i) => ({ ...u, color: unitColors[i] }));
+
+  const formulas = [
+    ["Opportunity cost", "What you give up / What you gain", "If 4 bikes are sacrificed to make 2 kayaks, OC = 2 bikes per kayak.", 1],
+    ["Total revenue", "TR = P × Q", "At $8 and 50 units, TR = $400.", 2],
+    ["Profit", "Profit = TR - TC", "TR $900 minus TC $760 gives profit of $140.", 3],
+    ["Average total cost", "ATC = TC / Q", "TC $500 over 25 units gives ATC $20.", 3],
+    ["Average fixed cost", "AFC = FC / Q", "FC $120 over 30 units gives AFC $4.", 3],
+    ["Average variable cost", "AVC = VC / Q", "VC $360 over 30 units gives AVC $12.", 3],
+    ["Marginal cost", "MC = ΔTC / ΔQ", "TC rises $45 when output rises 3, so MC = $15.", 3],
+    ["Marginal revenue", "MR = ΔTR / ΔQ", "TR rises from $200 to $236 over 4 units, MR = $9.", 3],
+    ["Price elasticity of demand", "Ed = |%ΔQd / %ΔP|", "Q falls 20% when P rises 10%, Ed = 2 elastic.", 2],
+    ["Price elasticity of supply", "Es = %ΔQs / %ΔP", "Qs rises 15% after price rises 5%, Es = 3.", 2],
+    ["Cross-price elasticity", "Exy = %ΔQx / %ΔPy", "Positive means substitutes; negative means complements.", 2],
+    ["Income elasticity", "Ei = %ΔQd / %ΔIncome", "Negative income elasticity identifies an inferior good.", 2],
+    ["Consumer surplus", "CS = 1/2 × base × height", "Triangle above price and below demand.", 2],
+    ["Producer surplus", "PS = 1/2 × base × height", "Triangle below price and above supply.", 2],
+    ["Deadweight loss", "DWL = 1/2 × base × height", "Lost surplus from underproduction or overproduction.", 2],
+    ["Tax wedge", "Tax = Price buyers pay - Price sellers receive", "If buyers pay $11 and sellers keep $7, wedge is $4.", 2],
+    ["Marginal revenue product", "MRP = MP × MR", "If MP is 6 and MR is $9, MRP is $54.", 5],
+    ["Marginal resource cost", "MRC = ΔTotal resource cost / ΔResource quantity", "Hire labor while MRP ≥ MRC.", 5],
+    ["Least-cost rule", "MPx / Px = MPy / Py", "Equal marginal product per dollar across inputs.", 5],
+    ["Markup rule", "P > MR when demand slopes downward", "A monopolist lowers price on all units to sell more.", 4]
+  ];
+
+  const graphs = [
+    ["ppc", "PPC", 1, "A bowed-out PPC shows increasing opportunity cost as resources are less adaptable.", "When comparing points, name the opportunity cost and whether the point is efficient, inefficient, or unattainable."],
+    ["equilibrium", "Supply and Demand Equilibrium", 2, "Equilibrium is where quantity demanded equals quantity supplied.", "Always label Pe and Qe before analyzing shifts."],
+    ["demandShift", "Demand Shift", 2, "A demand increase shifts the curve right, raising price and quantity.", "Do not say quantity demanded increased unless the movement is along one demand curve."],
+    ["supplyShift", "Supply Shift", 2, "A supply increase shifts the curve right, lowering price and raising quantity.", "Input costs, technology, taxes, and seller expectations shift supply."],
+    ["ceiling", "Price Ceiling", 2, "A binding price ceiling below equilibrium creates a shortage.", "Show Qs below Qd at the legal maximum price."],
+    ["floor", "Price Floor", 2, "A binding price floor above equilibrium creates a surplus.", "Minimum wage is a labor-market price floor."],
+    ["tax", "Tax Wedge", 2, "A tax creates a wedge between buyer price and seller price and reduces quantity.", "The less elastic side bears more of the tax burden."],
+    ["surplus", "Consumer and Producer Surplus", 2, "Surplus areas measure gains from trade around equilibrium.", "CS is above price and below demand; PS is below price and above supply."],
+    ["dwl", "Deadweight Loss", 2, "DWL is the triangular loss from mutually beneficial trades that do not occur.", "Mark the efficient quantity and the distorted quantity."],
+    ["pc", "Perfect Competition", 3, "A competitive firm produces where P = MR = MC when price covers AVC.", "In long-run equilibrium, P = MR = MC = minimum ATC."],
+    ["monopoly", "Monopoly", 4, "A monopolist chooses Q where MR = MC, then charges the price on demand.", "Never price at the MR curve; price comes from demand."],
+    ["externality", "Externality", 6, "External costs make MSC exceed supply; the market overproduces unless corrected.", "Efficient output is where MSB = MSC."]
+  ];
+
+  const state = loadState();
+  let activeUnit = 1;
+  let currentQuiz = null;
+  let activeFlash = { unit: 1, index: 0, flipped: false };
+  let searchText = "";
+
+  function loadState() {
+    const blank = { lessons: {}, attempts: [], missed: {}, flashcards: {}, theme: "dark", compact: false, focus: false, streak: { date: "", count: 0 }, badges: [] };
+    try { return { ...blank, ...(JSON.parse(localStorage.getItem(STORE_KEY)) || {}) }; }
+    catch { return blank; }
+  }
+  function saveState() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    renderShared();
+  }
+  function $(sel, root = document) { return root.querySelector(sel); }
+  function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
+  function pct(n, d) { return d ? Math.round((n / d) * 100) : 0; }
+  function shuffle(arr) { return [...arr].map(v => [Math.random(), v]).sort((a,b) => a[0] - b[0]).map(x => x[1]); }
+  function today() { return new Date().toISOString().slice(0,10); }
+  function minutes(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+
+  function buildLessons(unit) {
+    const heads = ["Core idea", "How the model works", "Graph or table reading", "Decision rule", "Market intuition", "AP free-response moves", "Why this matters", "Quick check"];
+    return heads.map((h, i) => ({
+      title: h,
+      body: `${unit.title} uses ${unit.topics[i % unit.topics.length]} to explain how people, firms, or governments respond to incentives. On the AP exam, translate the story into a model first, then state the direction of change and the economic reason.`,
+      bullets: [
+        `Key concept: ${unit.topics[(i + 1) % unit.topics.length]} changes choices at the margin.`,
+        `Mini example: if ${unit.topics[(i + 2) % unit.topics.length]} changes, compare the new benefit with the new cost before predicting behavior.`,
+        `Graph note: label axes, curves, equilibrium or decision point, and any shifted curve.`,
+        `Common trap: mixing a movement along a curve with a shift of the whole curve.`
+      ]
+    }));
+  }
+  function unitExamples(unit) {
+    return [0,1,2,3,4].map(i => ({
+      title: `${unit.topics[i]} solved example`,
+      text: `Suppose a scenario changes ${unit.topics[i]}. First identify the affected curve or rule, then compare the original result with the new result. If numbers are given, compute the marginal or average value before choosing an answer.`,
+      solution: `The correct AP-style response names the model, shows the direction of change, and explains the incentive: ${unit.topics[i]} changes behavior because marginal benefit and marginal cost no longer match as before.`
+    }));
+  }
+  function flashcardsFor(unit) {
+    return unit.terms.slice(0, 10).map((term, i) => ({
+      front: term,
+      back: `${term} in Unit ${unit.id}: ${definitionFor(term, unit)} AP shortcut: connect it to ${unit.topics[i % unit.topics.length]}.`
+    }));
+  }
+  function definitionFor(term, unit) {
+    const lower = term.toLowerCase();
+    if (lower.includes("elasticity")) return "a measure of responsiveness, usually percentage change in one variable divided by percentage change in another";
+    if (lower.includes("surplus")) return "net benefit from exchange, shown as an area on a market graph";
+    if (lower.includes("cost")) return "a production expense or sacrificed alternative used to evaluate decisions";
+    if (lower.includes("marginal")) return "the additional change caused by one more unit of an activity";
+    if (lower.includes("monopoly")) return "a market structure with one seller and barriers to entry";
+    if (lower.includes("externality")) return "a side effect on a third party that is not reflected in market prices";
+    if (lower.includes("demand")) return "the relationship between price and quantity buyers are willing and able to buy";
+    if (lower.includes("supply")) return "the relationship between price and quantity sellers are willing and able to sell";
+    return `an important ${unit.title.toLowerCase()} concept connected to ${unit.topics[0]} and AP-style marginal reasoning`;
+  }
+
+  function makeQuestion(unit, i) {
+    const topic = unit.topics[i % unit.topics.length];
+    const n = unit.numbers[i % unit.numbers.length];
+    const typeCycle = ["definition","graph","calculation","concept","formula"];
+    const type = typeCycle[i % typeCycle.length];
+    const difficulty = ["Easy","Medium","Hard","AP-style challenge"][i % 4];
+    let stem, correct, choices;
+    if (type === "definition") {
+      const term = unit.terms[i % unit.terms.length];
+      stem = `Unit ${unit.id}: Which statement best describes ${term}?`;
+      correct = definitionFor(term, unit);
+      choices = [correct, `a rule saying price always rises when ${topic} changes`, `a government policy that eliminates all trade-offs`, `a graph label used only for macroeconomics`];
+    } else if (type === "calculation") {
+      stem = `A Unit ${unit.id} problem gives an initial value of ${n} and a new value of ${n + 6}. What is the best first step for a calculation question about ${topic}?`;
+      correct = `Find the change, then divide by the relevant base or quantity required by the formula.`;
+      choices = [correct, "Ignore units because AP Micro never uses units.", "Choose the largest number because marginal values are always larger.", "Average the answer choices before reading the graph."];
+    } else if (type === "graph") {
+      stem = `On a graph question about ${topic}, what should you do before explaining the result?`;
+      correct = "Label axes, curves, the original outcome, and the new outcome or shifted curve.";
+      choices = [correct, "Erase the original equilibrium so only the final answer is visible.", "Put price on the horizontal axis and quantity on the vertical axis.", "Assume every change shifts demand to the right."];
+    } else if (type === "formula") {
+      stem = `Which approach is most accurate for applying a formula involving ${topic}?`;
+      correct = "Write the formula, substitute values carefully, and interpret the economic meaning.";
+      choices = [correct, "Use only total values even when the question asks for marginal values.", "Treat all percentages as whole numbers without checking direction.", "Pick the answer with the most familiar vocabulary."];
+    } else {
+      stem = `A market or firm faces a change in ${topic}. Which reasoning is strongest?`;
+      correct = "Use marginal analysis: compare the additional benefit with the additional cost or revenue.";
+      choices = [correct, "Assume firms always maximize output rather than profit.", "Assume consumers ignore prices when preferences change.", "Use fairness alone as the economic decision rule."];
+    }
+    return {
+      id: `u${unit.id}q${String(i+1).padStart(2,"0")}`,
+      unit: unit.id,
+      topic,
+      type,
+      difficulty,
+      stem,
+      choices: choices.map((text, idx) => ({
+        text,
+        correct: idx === 0,
+        why: idx === 0 ? `Correct: this directly applies ${topic} using the Unit ${unit.id} model.` : `Not quite: this distractor misstates ${topic} or skips the model-based reasoning AP Micro expects.`
+      }))
+    };
+  }
+  const questionBank = units.flatMap(u => Array.from({ length: 20 }, (_, i) => makeQuestion(u, i)));
+
+  function getStats() {
+    const completedLessons = Object.keys(state.lessons).filter(k => state.lessons[k]).length;
+    const totalLessons = units.length * 8;
+    const attempts = state.attempts || [];
+    const completedQuizzes = attempts.length;
+    const correct = attempts.reduce((s,a) => s + a.correct, 0);
+    const total = attempts.reduce((s,a) => s + a.total, 0);
+    const unitAcc = units.map(u => {
+      const qs = attempts.flatMap(a => a.answers || []).filter(a => a.unit === u.id);
+      return { unit: u.id, title: u.title, acc: pct(qs.filter(q => q.correct).length, qs.length), count: qs.length };
+    });
+    const weakest = unitAcc.filter(u => u.count).sort((a,b) => a.acc - b.acc)[0] || { title: "No attempts yet", acc: 0 };
+    return { completedLessons, totalLessons, completedQuizzes, avg: pct(correct,total), weakest, unitAcc };
+  }
+
+  function renderShared() {
+    document.body.dataset.theme = state.theme || "dark";
+    document.body.classList.toggle("compact", !!state.compact);
+    document.body.classList.toggle("focus", !!state.focus);
+    $("#streakPill").textContent = `🔥 ${state.streak?.count || 0} day streak`;
+  }
+  function renderNav(active = "home") {
+    $("#nav").innerHTML = pages.map(([id, icon, label]) => `<button class="${id===active?"active":""}" data-view="${id}"><span>${icon}</span>${label}</button>`).join("");
+    $("#crumbs").textContent = pages.find(p => p[0] === active)?.[2] || "AP Micro Study Lab";
+  }
+  function showView(id) {
+    $$(".view").forEach(v => v.classList.remove("active"));
+    const view = $(`#${id}View`);
+    if (view) view.classList.add("active");
+    renderNav(id);
+    $("#sidebar").classList.remove("open");
+    const render = ({ home: renderHome, lessons: renderLessons, terms: renderTerms, formulas: renderFormulas, graphs: renderGraphs, quiz: renderQuizSetup, exam: renderExamSetup, mistakes: renderMistakes, progress: renderProgress, flashcards: renderFlashcards, history: renderHistory, daily: renderDaily, cheat: renderCheat })[id];
+    if (render) render();
+  }
+
+  function renderHome() {
+    const s = getStats();
+    $("#homeView").innerHTML = `
+      <div class="hero">
+        <div class="hero-panel">
+          <span class="pill">Premium offline study app</span>
+          <h2>Master AP Microeconomics, one model at a time.</h2>
+          <p>${motivation()} Study lessons, drill original quizzes, review mistakes, practice graphs, and track readiness across all six AP Micro units.</p>
+          <div class="hero-actions">
+            <button class="primary" data-action="continueStudy">▶ Continue Studying</button>
+            <button data-view="quiz">? Practice Quiz</button>
+            <button data-view="daily">☼ Daily Review</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          ${statCard(s.completedLessons, "Lessons completed")}
+          ${statCard(s.completedQuizzes, "Quizzes completed")}
+          ${statCard(s.avg + "%", "Average score")}
+          ${statCard(esc(s.weakest.title), "Weakest unit")}
+        </div>
+      </div>
+      <div class="section-title"><h2>Units 1-6</h2><span class="muted">Progress saves automatically in your browser</span></div>
+      <div class="grid unit-grid">${units.map(unitCard).join("")}</div>`;
+  }
+  function statCard(a,b){ return `<div class="stat"><strong>${a}</strong><span>${b}</span></div>`; }
+  function motivation() {
+    const avg = getStats().avg;
+    if (avg >= 85) return "You are building exam-day fluency.";
+    if (avg >= 60) return "The foundation is forming; targeted practice will compound fast.";
+    return "Start with models and vocabulary, then let quizzes reveal the next best move.";
+  }
+  function unitProgress(unit) {
+    const lessons = Array.from({length:8},(_,i)=>state.lessons[`u${unit.id}s${i}`]).filter(Boolean).length;
+    const answers = (state.attempts || []).flatMap(a => a.answers || []).filter(a => a.unit === unit.id);
+    return Math.round((pct(lessons,8) * .55) + (pct(answers.filter(a=>a.correct).length, Math.max(answers.length,1)) * .45));
+  }
+  function unitCard(u) {
+    return `<article class="card unit-card" style="--unit-color:${u.color}; animation-delay:${u.id*35}ms">
+      <span class="pill">Unit ${u.id}</span><h3>${u.title}</h3><p class="muted">${u.short}</p>
+      <div class="progress" title="${unitProgress(u)}%"><i style="--p:${unitProgress(u)}%"></i></div>
+      <div class="row between"><span>${unitProgress(u)}% complete</span><span class="pill">${u.topics[0]}</span></div>
+      <div class="row" style="margin-top:.8rem">
+        <button class="primary" data-action="openLesson" data-unit="${u.id}">Study</button>
+        <button data-action="unitQuiz" data-unit="${u.id}">Quiz</button>
+        <button class="ghost" data-action="unitTerms" data-unit="${u.id}">Review Terms</button>
+      </div>
+    </article>`;
+  }
+
+  function renderUnitTabs() {
+    return `<aside class="unit-tabs">${units.map(u => `<button class="${u.id===activeUnit?"active":""}" style="--unit-color:${u.color}" data-action="selectUnit" data-unit="${u.id}">Unit ${u.id}<br><strong>${u.title}</strong></button>`).join("")}</aside>`;
+  }
+  function renderLessons() {
+    const u = units.find(x => x.id === activeUnit);
+    const lessons = buildLessons(u);
+    $("#lessonsView").innerHTML = `<div class="section-title"><h2>Unit ${u.id}: ${u.title}</h2><button class="primary" data-action="markAllLessons" data-unit="${u.id}">✓ Mark unit complete</button></div>
+      <div class="lesson-layout">${renderUnitTabs()}<div>
+      ${lessons.map((l,i) => `<section class="lesson-block">
+        <div class="row between"><h3>${i+1}. ${l.title}</h3><button class="${state.lessons[`u${u.id}s${i}`]?"primary":"ghost"}" data-action="markLesson" data-unit="${u.id}" data-section="${i}">${state.lessons[`u${u.id}s${i}`]?"Completed":"Mark complete"}</button></div>
+        <p class="muted">${l.body}</p><ul>${l.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+      </section>`).join("")}
+      <div class="grid two">
+        <div class="lesson-block"><h3>Common Traps</h3><ul>${u.topics.slice(0,5).map(t => `<li>Do not describe ${t} with memorized direction only; identify the model and the causal shift.</li>`).join("")}</ul></div>
+        <div class="lesson-block"><h3>AP Exam Tips</h3><ul><li>Label every graph before writing the explanation.</li><li>Use marginal language when a firm or consumer chooses.</li><li>When in doubt, compare the original outcome with the new outcome.</li></ul></div>
+      </div>
+      <div class="lesson-block"><h3>Solved Examples</h3>${unitExamples(u).map(e => `<h4>${e.title}</h4><p>${e.text}</p><p class="muted"><strong>Solution:</strong> ${e.solution}</p>`).join("")}</div>
+      </div></div>`;
+  }
+
+  function renderTerms() {
+    const filters = `<div class="row"><select id="termUnitFilter"><option value="all">All units</option>${units.map(u=>`<option value="${u.id}" ${u.id===activeUnit?"selected":""}>Unit ${u.id}</option>`).join("")}</select></div>`;
+    const cards = allTerms().filter(t => matchesSearch(t.term + t.def) && ($("#termUnitFilter")?.value === "all" || !$("#termUnitFilter") || String(t.unit) === $("#termUnitFilter").value));
+    $("#termsView").innerHTML = `<div class="section-title"><h2>Key Terms</h2>${filters}</div><div class="grid term-grid">${cards.map(t => `<article class="card term-card" data-action="termPopup" data-term="${esc(t.term)}"><span class="pill">Unit ${t.unit}</span><h3>${esc(t.term)}</h3><p class="muted">${esc(t.def)}</p></article>`).join("") || empty("No matching terms.")}</div>`;
+    $("#termUnitFilter")?.addEventListener("change", renderTerms);
+  }
+  function allTerms() { return units.flatMap(u => u.terms.map(term => ({ unit: u.id, term, def: definitionFor(term,u) }))); }
+  function matchesSearch(text) { return !searchText || text.toLowerCase().includes(searchText.toLowerCase()); }
+
+  function renderFormulas() {
+    const cards = formulas.filter(f => matchesSearch(f.join(" ")));
+    $("#formulasView").innerHTML = `<div class="section-title"><h2>Formula Sheet</h2><button data-action="printPage">⎙ Print formulas</button></div>
+      <div class="grid formula-grid">${cards.map(f => `<article class="card"><span class="pill">Unit ${f[3]}</span><h3>${f[0]}</h3><p class="formula">${f[1]}</p><p class="muted"><strong>Solved example:</strong> ${f[2]}</p></article>`).join("") || empty("No formulas match your search.")}</div>
+      <div class="lesson-block"><h3>Elasticity Calculator</h3><div class="setup-grid">
+        <div class="field"><label>Old price</label><input id="oldP" type="number" value="10"></div><div class="field"><label>New price</label><input id="newP" type="number" value="12"></div>
+        <div class="field"><label>Old quantity</label><input id="oldQ" type="number" value="100"></div><div class="field"><label>New quantity</label><input id="newQ" type="number" value="80"></div>
+      </div><button class="primary" data-action="calcElasticity" style="margin-top:.8rem">Calculate elasticity</button><div id="elasticityResult" class="feedback">Use midpoint or percent-change logic as your teacher requires; this calculator reports simple percent-change elasticity.</div></div>`;
+  }
+
+  function graphSvg(kind) {
+    const defs = `<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="currentColor"></path></marker></defs>`;
+    const axes = `${defs}<line class="axis" x1="55" y1="250" x2="340" y2="250"/><line class="axis" x1="55" y1="250" x2="55" y2="25"/><text class="graph-text" x="330" y="280">Q</text><text class="graph-text" x="18" y="35">P</text>`;
+    const sd = `<path class="curve-demand" d="M85 55 L305 225"/><path class="curve-supply" d="M90 225 L305 55"/><text class="graph-text" x="288" y="220">D</text><text class="graph-text" x="290" y="58">S</text><circle cx="198" cy="143" r="4" fill="var(--accent-2)"/><text class="graph-text" x="206" y="137">E</text>`;
+    const ppc = `${defs}<line class="axis" x1="55" y1="250" x2="340" y2="250"/><line class="axis" x1="55" y1="250" x2="55" y2="25"/><path class="curve-alt" d="M75 50 C125 80 210 150 305 235"/><text class="graph-text" x="292" y="234">PPC</text><text class="graph-text" x="270" y="280">Good X</text><text class="graph-text" x="8" y="37">Good Y</text>`;
+    const monopoly = `${axes}<path class="curve-demand" d="M90 55 L310 220"/><path class="curve-alt" d="M90 85 L280 235"/><path class="curve-supply" d="M100 225 C160 155 235 105 315 75"/><line x1="190" y1="250" x2="190" y2="151" stroke="var(--accent-2)" stroke-dasharray="5 5"/><line x1="55" y1="98" x2="190" y2="98" stroke="var(--accent-2)" stroke-dasharray="5 5"/><text class="graph-text" x="288" y="218">D</text><text class="graph-text" x="255" y="232">MR</text><text class="graph-text" x="302" y="78">MC</text><text class="graph-text" x="164" y="268">Qm</text><text class="graph-text" x="22" y="103">Pm</text>`;
+    const externality = `${axes}<path class="curve-demand" d="M85 55 L305 225"/><path class="curve-supply" d="M90 225 L305 75"/><path class="curve-alt" d="M92 190 L305 42"/><text class="graph-text" x="286" y="222">MSB</text><text class="graph-text" x="286" y="78">MPC</text><text class="graph-text" x="286" y="44">MSC</text><polygon class="shade-yellow" points="175,137 220,105 220,160"/>`;
+    if (kind === "ppc") return ppc;
+    if (kind === "monopoly") return monopoly;
+    if (kind === "externality") return externality;
+    if (kind === "demandShift") return `${axes}${sd}<path class="curve-alt" d="M125 55 L345 225"/><text class="graph-text" x="326" y="221">D2</text>`;
+    if (kind === "supplyShift") return `${axes}${sd}<path class="curve-alt" d="M125 225 L340 55"/><text class="graph-text" x="323" y="58">S2</text>`;
+    if (kind === "ceiling") return `${axes}${sd}<line x1="55" y1="180" x2="330" y2="180" stroke="var(--accent-2)" stroke-width="3"/><text class="graph-text" x="260" y="174">ceiling</text><text class="graph-text" x="120" y="202">shortage</text>`;
+    if (kind === "floor") return `${axes}${sd}<line x1="55" y1="105" x2="330" y2="105" stroke="var(--accent-2)" stroke-width="3"/><text class="graph-text" x="260" y="98">floor</text><text class="graph-text" x="142" y="132">surplus</text>`;
+    if (kind === "tax") return `${axes}${sd}<line x1="55" y1="112" x2="225" y2="112" stroke="var(--accent-2)" stroke-width="3"/><line x1="55" y1="168" x2="225" y2="168" stroke="var(--accent-2)" stroke-width="3"/><line x1="225" y1="112" x2="225" y2="168" stroke="var(--accent-2)" stroke-width="3"/><text class="graph-text" x="232" y="145">tax</text>`;
+    if (kind === "surplus") return `${axes}<polygon class="shade-blue" points="58,55 58,143 198,143"/><polygon class="shade-red" points="58,250 58,143 198,143"/>${sd}<text class="graph-text" x="92" y="105">CS</text><text class="graph-text" x="92" y="204">PS</text>`;
+    if (kind === "dwl") return `${axes}${sd}<polygon class="shade-yellow" points="198,143 250,103 250,184"/><line x1="250" y1="250" x2="250" y2="103" stroke="var(--accent-2)" stroke-dasharray="5 5"/><text class="graph-text" x="225" y="145">DWL</text>`;
+    if (kind === "pc") return `${axes}<path class="curve-supply" d="M90 225 C150 140 235 80 315 70"/><path class="curve-alt" d="M90 165 C160 90 245 75 315 120"/><line x1="70" y1="130" x2="320" y2="130" stroke="var(--demand)" stroke-width="3"/><text class="graph-text" x="282" y="124">P=MR</text><text class="graph-text" x="303" y="74">MC</text><text class="graph-text" x="304" y="122">ATC</text>`;
+    return `${axes}${sd}`;
+  }
+  function renderGraphs() {
+    $("#graphsView").innerHTML = `<div class="section-title"><h2>Graph Guide</h2><span class="muted">Responsive SVG diagrams, no external assets</span></div>
+      <div class="grid graph-grid">${graphs.map(g => `<article class="card graph-card"><span class="pill">Unit ${g[2]}</span><h3>${g[1]}</h3><svg viewBox="0 0 370 300" role="img" aria-label="${g[1]} graph">${graphSvg(g[0])}</svg><p>${g[3]}</p><p class="muted"><strong>Exam tip:</strong> ${g[4]}</p></article>`).join("")}</div>`;
+  }
+
+  function renderQuizSetup(preset = {}) {
+    $("#quizView").innerHTML = setupHtml("Practice Quiz", false, preset);
+  }
+  function renderExamSetup() {
+    $("#examView").innerHTML = setupHtml("Final Review Exam", true, { source: "mixed", amount: 100, mode: "Exam mode" });
+  }
+  function setupHtml(title, final, preset) {
+    return `<div class="quiz-shell"><div class="section-title"><h2>${title}</h2><span class="muted">Original questions, answer explanations, saved attempts</span></div>
+      <div id="setupNotice" class="feedback" style="display:none"></div>
+      <div class="setup-grid">
+        ${field("Question source", "source", [["unit","Unit-specific quiz"],["mixed","Mixed units quiz"],["weak","Weak areas only"],["missed","Missed questions only"],["formula","Formula questions only"],["graph","Graph questions only"],["calculation","Calculation questions only"],["definition","Definitions only"]], preset.source || (final ? "mixed" : "unit"))}
+        ${field("Unit", "unit", units.map(u=>[u.id,`Unit ${u.id}: ${u.title}`]), preset.unit || activeUnit)}
+        ${field("Questions", "amount", [[5,"5 questions"],[10,"10 questions"],[15,"15 questions"],[20,"20 questions"],[25,"25 questions"],[50,"50 questions"],[100,"100 questions"],["custom","Custom amount"]], preset.amount || (final ? 100 : 15))}
+        <div class="field"><label>Custom amount</label><input id="customAmount" type="number" min="1" value="${preset.amount || 20}"></div>
+        ${field("Difficulty", "difficulty", [["Mixed difficulty","Mixed difficulty"],["Easy","Easy"],["Medium","Medium"],["Hard","Hard"],["AP-style challenge","AP-style challenge"]], preset.difficulty || "Mixed difficulty")}
+        ${field("Mode", "mode", [["Study mode","Study mode"],["Exam mode","Exam mode"],["Timed mode","Timed mode"],["Speed round","Speed round"]], preset.mode || "Study mode")}
+        ${field("Order", "order", [["random","Random"],["unit","Unit order"],["hardest","Hardest first"],["missed","Missed most often first"]], preset.order || "random")}
+        ${field("Timer", "timer", [["none","No timer"],[30,"30 seconds per question"],[60,"60 seconds per question"],[90,"90 seconds per question"],["custom","Custom time"]], preset.timer || "none")}
+        <div class="field"><label>Custom seconds</label><input id="customTimer" type="number" min="5" value="45"></div>
+      </div>
+      <div class="row" style="margin-top:1rem"><button class="primary" data-action="startQuiz" data-final="${final}">Start quiz</button><button data-action="randomQuestion">Random question generator</button><button data-action="smartQuiz">Smart quiz</button></div>
+      <div id="quizRun" style="margin-top:1rem"></div>
+    </div>`;
+  }
+  function field(label,id,opts,val){ return `<div class="field"><label>${label}</label><select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(val)?"selected":""}>${o[1]}</option>`).join("")}</select></div>`; }
+
+  function selectQuestions(settings) {
+    let pool = questionBank.slice();
+    if (settings.source === "unit") pool = pool.filter(q => q.unit === Number(settings.unit));
+    if (settings.source === "weak") {
+      const weakUnits = getStats().unitAcc.filter(u => u.count && u.acc < 75).map(u => u.unit);
+      pool = pool.filter(q => weakUnits.includes(q.unit));
+      if (!pool.length) pool = questionBank.slice();
+    }
+    if (settings.source === "missed") {
+      const ids = Object.keys(state.missed || {});
+      pool = pool.filter(q => ids.includes(q.id));
+      if (!pool.length) pool = questionBank.slice();
+    }
+    if (["formula","graph","calculation","definition"].includes(settings.source)) pool = pool.filter(q => q.type === settings.source);
+    if (settings.difficulty !== "Mixed difficulty") pool = pool.filter(q => q.difficulty === settings.difficulty);
+    if (!pool.length) pool = questionBank.slice();
+    if (settings.order === "hardest") pool.sort((a,b) => difficultyRank(b.difficulty) - difficultyRank(a.difficulty));
+    else if (settings.order === "unit") pool.sort((a,b) => a.unit - b.unit || a.id.localeCompare(b.id));
+    else if (settings.order === "missed") pool.sort((a,b) => (state.missed[b.id]?.count || 0) - (state.missed[a.id]?.count || 0));
+    else pool = shuffle(pool);
+    const requested = Math.max(1, Number(settings.amount) || 10);
+    const selected = pool.slice(0, Math.min(requested, pool.length)).map(q => ({ ...q, choices: shuffle(q.choices) }));
+    return { selected, capped: requested > pool.length, available: pool.length, requested };
+  }
+  function difficultyRank(d){ return {"Easy":1,"Medium":2,"Hard":3,"AP-style challenge":4}[d] || 0; }
+  function startQuiz(final = false, override = null, root = document) {
+    const amountVal = $("#amount", root)?.value;
+    const settings = override || {
+      source: $("#source", root)?.value || (final ? "mixed" : "unit"),
+      unit: $("#unit", root)?.value || activeUnit,
+      amount: amountVal === "custom" ? $("#customAmount", root)?.value : amountVal,
+      difficulty: $("#difficulty", root)?.value || "Mixed difficulty",
+      mode: $("#mode", root)?.value || (final ? "Exam mode" : "Study mode"),
+      order: $("#order", root)?.value || "random",
+      timer: $("#timer", root)?.value || "none",
+      customTimer: $("#customTimer", root)?.value || 45,
+      final
+    };
+    const picked = selectQuestions(settings);
+    const notice = $("#setupNotice", root);
+    if (notice) {
+      notice.style.display = picked.capped ? "block" : "none";
+      notice.textContent = picked.capped ? `You asked for ${picked.requested}, but only ${picked.available} matched. Using all available questions.` : "";
+    }
+    currentQuiz = { settings, mount: $("#quizRun", root), questions: picked.selected, index: 0, answers: [], selected: null, start: Date.now(), done: false, same: picked.selected.map(q => q.id), timeLeft: timerSeconds(settings), timerId: null };
+    renderQuizQuestion();
+  }
+  function timerSeconds(settings) {
+    if (settings.mode === "Speed round") return 20;
+    if (settings.timer === "custom") return Math.max(5, Number(settings.customTimer) || 45);
+    if (settings.timer === "none" && settings.mode !== "Timed mode") return 0;
+    return Number(settings.timer) || 60;
+  }
+  function renderQuizQuestion() {
+    clearQuizTimer();
+    const box = currentQuiz.mount || $("#quizRun");
+    if (!box || !currentQuiz) return;
+    if (currentQuiz.index >= currentQuiz.questions.length) return finishQuiz();
+    const q = currentQuiz.questions[currentQuiz.index];
+    currentQuiz.selected = null;
+    currentQuiz.timeLeft = timerSeconds(currentQuiz.settings);
+    box.innerHTML = `<div class="row between"><span class="pill">Question ${currentQuiz.index+1} of ${currentQuiz.questions.length}</span><span class="pill">Unit ${q.unit} • ${q.topic} • ${q.difficulty}</span><span class="timer" id="timerText">${currentQuiz.timeLeft ? currentQuiz.timeLeft + "s" : "No timer"}</span></div>
+      <h3>${esc(q.stem)}</h3>${q.type==="graph" ? `<svg viewBox="0 0 370 300" style="max-width:480px;width:100%;border:1px solid var(--line);border-radius:12px">${graphSvg(graphs.find(g=>g[2]===q.unit)?.[0] || "equilibrium")}</svg>` : ""}
+      <div class="answer-list">${q.choices.map((c,i)=>`<button class="answer" data-action="answer" data-choice="${i}"><strong>${i+1}</strong><span>${esc(c.text)}</span></button>`).join("")}</div>
+      <div id="feedback"></div><div class="row"><button id="nextBtn" class="primary" data-action="nextQuestion" disabled>N Next</button><button data-action="restartQuiz">R Restart quiz</button></div>`;
+    if (currentQuiz.timeLeft) startQuizTimer();
+  }
+  function chooseAnswer(choiceIndex, timedOut = false) {
+    if (!currentQuiz || currentQuiz.done) return;
+    const q = currentQuiz.questions[currentQuiz.index];
+    if (currentQuiz.answers[currentQuiz.index]) return;
+    const choice = q.choices[choiceIndex];
+    const correct = !!choice?.correct && !timedOut;
+    const record = { id: q.id, unit: q.unit, topic: q.topic, type: q.type, difficulty: q.difficulty, stem: q.stem, selected: choice?.text || "No answer", correctAnswer: q.choices.find(c=>c.correct).text, correct, why: choice?.why || "Time expired before an answer was chosen." };
+    currentQuiz.answers[currentQuiz.index] = record;
+    $$(".answer", currentQuiz.mount || document).forEach((b, i) => {
+      b.disabled = true;
+      if (q.choices[i].correct) b.classList.add("correct");
+      if (i === choiceIndex && !correct) b.classList.add("wrong");
+    });
+    const next = $("#nextBtn", currentQuiz.mount || document);
+    const feedback = $("#feedback", currentQuiz.mount || document);
+    if (next) next.disabled = false;
+    if (currentQuiz.settings.mode === "Study mode" || timedOut || currentQuiz.settings.mode === "Speed round") {
+      if (feedback) feedback.innerHTML = feedbackHtml(q, record, timedOut);
+    }
+    if (currentQuiz.settings.mode === "Exam mode" || currentQuiz.settings.mode === "Timed mode") {
+      if (feedback) feedback.innerHTML = timedOut ? feedbackHtml(q, record, true) : `<div class="feedback muted">Answer saved. Feedback appears at the end in ${currentQuiz.settings.mode}.</div>`;
+    }
+  }
+  function feedbackHtml(q, r, timedOut) {
+    return `<div class="feedback"><strong>${r.correct ? "Correct." : timedOut ? "Time expired." : "Incorrect."}</strong>
+      <p>Correct answer: ${esc(r.correctAnswer)}</p><p>${esc(r.why)}</p>
+      <details><summary>Why the other choices are wrong</summary><ul>${q.choices.filter(c=>!c.correct).map(c=>`<li>${esc(c.why)}</li>`).join("")}</ul></details></div>`;
+  }
+  function nextQuestion() {
+    if (!currentQuiz) return;
+    if (!currentQuiz.answers[currentQuiz.index]) chooseAnswer(-1, true);
+    currentQuiz.index++;
+    renderQuizQuestion();
+  }
+  function startQuizTimer() {
+    const tick = () => {
+      const t = $("#timerText", currentQuiz.mount || document);
+      if (t) t.textContent = `${currentQuiz.timeLeft}s`;
+      if (currentQuiz.timeLeft <= 0) {
+        clearQuizTimer();
+        chooseAnswer(-1, true);
+        if (currentQuiz.settings.mode === "Speed round") setTimeout(nextQuestion, 700);
+        return;
+      }
+      currentQuiz.timeLeft--;
+    };
+    tick();
+    currentQuiz.timerId = setInterval(tick, 1000);
+  }
+  function clearQuizTimer(){ if (currentQuiz?.timerId) clearInterval(currentQuiz.timerId); if (currentQuiz) currentQuiz.timerId = null; }
+  function finishQuiz() {
+    clearQuizTimer();
+    currentQuiz.done = true;
+    const answers = currentQuiz.answers.filter(Boolean);
+    const correct = answers.filter(a=>a.correct).length;
+    const attemptId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+    const attempt = { id: attemptId, date: new Date().toISOString(), settings: currentQuiz.settings, total: currentQuiz.questions.length, correct, seconds: Math.round((Date.now()-currentQuiz.start)/1000), answers };
+    state.attempts.unshift(attempt);
+    answers.forEach(a => {
+      if (!a.correct) state.missed[a.id] = { ...(state.missed[a.id] || {}), ...a, count: (state.missed[a.id]?.count || 0) + 1 };
+    });
+    updateStreak();
+    updateBadges(attempt);
+    saveState();
+    if (pct(correct, attempt.total) >= 85) confetti();
+    const byUnit = groupAccuracy(answers, "unit");
+    const byTopic = groupAccuracy(answers, "topic");
+    (currentQuiz.mount || $("#quizRun")).innerHTML = `<div class="lesson-block"><h2>Results: ${pct(correct, attempt.total)}% (${correct}/${attempt.total})</h2><p class="muted">Time taken: ${minutes(attempt.seconds*1000)}</p>
+      <div class="grid two"><div>${accuracyList("Accuracy by unit", byUnit)}</div><div>${accuracyList("Accuracy by topic", byTopic)}</div></div>
+      <p><strong>Easiest topic:</strong> ${bestWorst(byTopic,true)} • <strong>Weakest topic:</strong> ${bestWorst(byTopic,false)}</p>
+      <h3>Missed Questions</h3>${answers.filter(a=>!a.correct).map(a=>`<div class="feedback"><strong>${esc(a.topic)}</strong><p>${esc(a.stem)}</p><p>Correct: ${esc(a.correctAnswer)}</p></div>`).join("") || empty("No misses. That was clean.")}
+      <div class="row"><button class="primary" data-action="retrySame">Retry same questions</button><button data-action="retryMissed">Retry missed only</button><button data-action="retryRandom">New random quiz with same settings</button><button data-view="history">Quiz history</button></div></div>`;
+  }
+  function groupAccuracy(items, key) {
+    const m = {};
+    items.forEach(a => { const k = a[key]; m[k] ||= { correct:0,total:0 }; m[k].total++; if (a.correct) m[k].correct++; });
+    return Object.entries(m).map(([name,v]) => ({ name, ...v, pct: pct(v.correct,v.total) })).sort((a,b)=>a.pct-b.pct);
+  }
+  function accuracyList(title, rows) { return `<h3>${title}</h3>${rows.map(r=>`<p>${esc(r.name)}: ${r.pct}% (${r.correct}/${r.total})</p><div class="progress"><i style="--p:${r.pct}%"></i></div>`).join("")}`; }
+  function bestWorst(rows,best) { if (!rows.length) return "Not enough data"; const sorted = [...rows].sort((a,b)=> best ? b.pct-a.pct : a.pct-b.pct); return `${sorted[0].name} (${sorted[0].pct}%)`; }
+  function updateStreak() {
+    const d = today();
+    if (state.streak.date === d) return;
+    const y = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    state.streak.count = state.streak.date === y ? (state.streak.count || 0) + 1 : 1;
+    state.streak.date = d;
+  }
+  function updateBadges(a) {
+    const add = b => { if (!state.badges.includes(b)) state.badges.push(b); };
+    if (pct(a.correct,a.total) === 100) add("Perfect Score");
+    if (a.total >= 100 && pct(a.correct,a.total) >= 75) add("Final Exam Ready");
+    if (a.answers.some(x=>x.topic.includes("elasticity")) && pct(a.correct,a.total)>=80) add("Elasticity Expert");
+    if (a.answers.some(x=>x.type==="graph") && pct(a.correct,a.total)>=80) add("Graph Genius");
+    units.forEach(u => { if (unitProgress(u) >= 90) add(`Unit ${u.id} Mastery`); });
+  }
+
+  function renderMistakes() {
+    const missed = Object.values(state.missed || {});
+    $("#mistakesView").innerHTML = `<div class="section-title"><h2>Mistakes Review</h2><button class="primary" data-action="missedQuiz">Review missed questions</button></div>
+      ${missed.length ? `<div class="grid two">${missed.map(m=>`<article class="card"><span class="pill">Missed ${m.count || 1}× • Unit ${m.unit}</span><h3>${esc(m.topic)}</h3><p>${esc(m.stem)}</p><p class="muted">Correct: ${esc(m.correctAnswer)}</p></article>`).join("")}</div>` : empty("No mistakes yet. Take a quiz and missed questions will appear here automatically.")}`;
+  }
+  function renderProgress() {
+    const s = getStats();
+    $("#progressView").innerHTML = `<div class="section-title"><h2>Progress Tracker</h2><div class="row"><button data-action="exportProgress">Export progress JSON</button><button data-action="importProgress">Import progress JSON</button><button class="danger" data-action="clearProgress">Clear all progress</button></div></div>
+      <div class="grid three">${statCard(s.completedLessons+"/"+s.totalLessons,"Lesson progress")}${statCard(s.avg+"%","Quiz accuracy")}${statCard((state.badges||[]).length,"Badges earned")}</div>
+      <h2>Unit Progress</h2><div class="grid two">${units.map(u=>`<article class="card" style="--unit-color:${u.color}"><h3>Unit ${u.id}: ${u.title}</h3><div class="progress"><i style="--p:${unitProgress(u)}%"></i></div><p>${unitProgress(u)}% overall • Flashcard mastery ${flashMastery(u)}%</p></article>`).join("")}</div>
+      <h2>Achievements</h2><div class="row">${(state.badges||[]).map(b=>`<span class="pill">🏅 ${esc(b)}</span>`).join("") || `<span class="muted">Badges unlock from mastery, graph strength, elasticity strength, perfect scores, and final exam readiness.</span>`}</div>
+      <textarea id="importBox" rows="5" placeholder="Paste exported progress JSON here" style="margin-top:1rem"></textarea>`;
+  }
+  function flashMastery(u){ const cards = flashcardsFor(u); return pct(cards.filter((_,i)=>state.flashcards[`u${u.id}c${i}`]==="Easy").length, cards.length); }
+  function renderHistory() {
+    $("#historyView").innerHTML = `<div class="section-title"><h2>Quiz History</h2><div class="row"><button data-action="exportHistory">Export history JSON</button><button class="danger" data-action="deleteHistory">Delete quiz history</button></div></div>
+      <div class="grid">${(state.attempts||[]).map(a=>`<article class="card history-item"><div><strong>${new Date(a.date).toLocaleString()}</strong><p class="muted">${a.settings.mode} • ${a.settings.source} • ${pct(a.correct,a.total)}% (${a.correct}/${a.total}) • ${minutes(a.seconds*1000)}</p></div><button data-action="reviewAttempt" data-attempt="${a.id}">Review</button></article>`).join("") || empty("No quiz attempts yet.")}</div>`;
+  }
+
+  function renderFlashcards() {
+    const u = units.find(x=>x.id===activeFlash.unit);
+    const cards = flashcardsFor(u);
+    const card = cards[activeFlash.index % cards.length];
+    $("#flashcardsView").innerHTML = `<div class="section-title"><h2>Flashcards</h2>${renderUnitSelect("flashUnit", activeFlash.unit)}</div>
+      <div class="card flashcard" data-action="flipCard"><div><span class="pill">Unit ${u.id} • Card ${activeFlash.index+1}/${cards.length}</span><h2>${esc(activeFlash.flipped ? card.back : card.front)}</h2><p class="muted">Click card to flip</p></div></div>
+      <div class="row" style="margin-top:1rem"><button data-action="prevCard">← Previous</button><button class="primary" data-action="rateCard" data-rating="Easy">Easy</button><button data-action="rateCard" data-rating="Good">Good</button><button data-action="rateCard" data-rating="Hard">Hard</button><button data-action="nextCard">Next →</button></div>
+      <div class="progress"><i style="--p:${flashMastery(u)}%"></i></div><p class="muted">Spaced repetition mastery: ${flashMastery(u)}%</p>`;
+    $("#flashUnit")?.addEventListener("change", e => { activeFlash = { unit:Number(e.target.value), index:0, flipped:false }; renderFlashcards(); });
+  }
+  function renderUnitSelect(id,val){ return `<select id="${id}">${units.map(u=>`<option value="${u.id}" ${u.id===val?"selected":""}>Unit ${u.id}: ${u.title}</option>`).join("")}</select>`; }
+  function renderDaily() {
+    const weak = getStats().weakest.title === "No attempts yet" ? units[0] : units.find(u=>u.title===getStats().weakest.title) || units[0];
+    const qs = selectQuestions({ source:"weak", amount:5, difficulty:"Mixed difficulty", order:"missed", unit:weak.id }).selected;
+    $("#dailyView").innerHTML = `<div class="section-title"><h2>Daily Review</h2><span class="pill">${today()}</span></div>
+      <div class="grid two"><article class="card"><h3>Recommended focus</h3><p>${weak.title}</p><p class="muted">Based on your weakest recorded unit and missed question patterns.</p><button class="primary" data-action="smartQuiz">Start smart quiz</button></article>
+      <article class="card"><h3>Five-minute drill</h3>${qs.map(q=>`<p>• ${esc(q.topic)}: ${esc(q.stem)}</p>`).join("")}</article></div>`;
+  }
+  function renderCheat() {
+    $("#cheatView").innerHTML = `<div class="section-title"><h2>Printable Cheat Sheet</h2><button data-action="printPage">⎙ Print / save PDF</button></div>
+      <div class="lesson-block"><h3>Core Decision Rules</h3><ul><li>Consumers and firms compare marginal benefit with marginal cost.</li><li>Competitive firms produce where P = MR = MC if P ≥ AVC.</li><li>Monopolists produce where MR = MC and price from demand.</li><li>Efficient market quantity occurs where marginal social benefit equals marginal social cost.</li></ul></div>
+      <div class="grid formula-grid">${formulas.map(f=>`<article class="card"><h3>${f[0]}</h3><p class="formula">${f[1]}</p><p>${f[2]}</p></article>`).join("")}</div>`;
+  }
+  function empty(text){ return `<div class="empty">${text}</div>`; }
+
+  function bindEvents() {
+    document.addEventListener("click", e => {
+      const btn = e.target.closest("button,[data-action],[data-view]");
+      if (!btn) return;
+      const view = btn.dataset.view;
+      if (view) return showView(view);
+      const a = btn.dataset.action;
+      if (!a) return;
+      const unit = Number(btn.dataset.unit);
+      const actions = {
+        openLesson: () => { activeUnit = unit; showView("lessons"); },
+        unitQuiz: () => { activeUnit = unit; showView("quiz"); setTimeout(()=>{ $("#source").value="unit"; $("#unit").value=unit; },0); },
+        unitTerms: () => { activeUnit = unit; searchText = ""; showView("terms"); },
+        selectUnit: () => { activeUnit = unit; renderLessons(); },
+        markLesson: () => { state.lessons[`u${unit}s${btn.dataset.section}`] = true; saveState(); renderLessons(); },
+        markAllLessons: () => { for(let i=0;i<8;i++) state.lessons[`u${unit}s${i}`]=true; saveState(); renderLessons(); },
+        continueStudy: () => { const u = units.find(x=>unitProgress(x)<100) || units[0]; activeUnit=u.id; showView("lessons"); },
+        termPopup: () => openTerm(btn.dataset.term),
+        closeModals: closeModals,
+        openCommand: openCommand,
+        toggleTheme: () => { state.theme = state.theme === "dark" ? "light" : "dark"; saveState(); },
+        toggleCompact: () => { state.compact = !state.compact; saveState(); },
+        toggleFocus: () => { state.focus = !state.focus; saveState(); },
+        printPage: () => window.print(),
+        calcElasticity: calcElasticity,
+        startQuiz: () => startQuiz(btn.dataset.final === "true", null, btn.closest(".quiz-shell") || document),
+        answer: () => chooseAnswer(Number(btn.dataset.choice)),
+        nextQuestion,
+        restartQuiz: () => currentQuiz && startQuiz(false, currentQuiz.settings, currentQuiz.mount?.closest(".quiz-shell") || document),
+        retrySame: retrySame,
+        retryMissed: retryMissed,
+        retryRandom: () => currentQuiz && startQuiz(false, currentQuiz.settings, currentQuiz.mount?.closest(".quiz-shell") || document),
+        missedQuiz: () => { showView("quiz"); setTimeout(()=>{ $("#source").value="missed"; startQuiz(false); },0); },
+        smartQuiz: smartQuiz,
+        randomQuestion: randomQuestion,
+        clearProgress: clearProgress,
+        exportProgress: exportProgress,
+        importProgress: importProgress,
+        exportHistory: exportHistory,
+        deleteHistory: deleteHistory,
+        reviewAttempt: () => reviewAttempt(btn.dataset.attempt),
+        flipCard: () => { activeFlash.flipped = !activeFlash.flipped; renderFlashcards(); },
+        nextCard: () => { activeFlash.index++; activeFlash.flipped=false; renderFlashcards(); },
+        prevCard: () => { activeFlash.index = Math.max(0, activeFlash.index-1); activeFlash.flipped=false; renderFlashcards(); },
+        rateCard: () => { state.flashcards[`u${activeFlash.unit}c${activeFlash.index}`]=btn.dataset.rating; saveState(); activeFlash.index++; activeFlash.flipped=false; renderFlashcards(); }
+      };
+      actions[a]?.();
+    });
+    $("#menuBtn").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
+    $("#globalSearch").addEventListener("input", e => { searchText = e.target.value; const active = $(".view.active")?.id || ""; if (active.includes("terms")) renderTerms(); if (active.includes("formulas")) renderFormulas(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); $("#globalSearch")?.focus(); }
+      if (e.ctrlKey && e.key.toLowerCase() === "k") { e.preventDefault(); openCommand(); }
+      if (!currentQuiz || !(currentQuiz.mount || $("#quizRun"))?.innerHTML) return;
+      if (/^[1-4]$/.test(e.key)) chooseAnswer(Number(e.key)-1);
+      if (e.key.toLowerCase() === "n") nextQuestion();
+      if (e.key.toLowerCase() === "r") startQuiz(false, currentQuiz.settings);
+    });
+    $$(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModals(); }));
+  }
+  function openTerm(term) {
+    const item = allTerms().find(t=>t.term===term);
+    if (!item) return;
+    $("#termModalBody").innerHTML = `<div class="row between"><span class="pill">Unit ${item.unit}</span><button class="ghost" data-action="closeModals">×</button></div><h2>${esc(item.term)}</h2><p>${esc(item.def)}</p><p class="muted">Mini glossary note: on AP questions, connect this term to a model, a graph, or a marginal decision instead of defining it in isolation.</p>`;
+    $("#termModal").classList.add("active");
+  }
+  function closeModals(){ $$(".modal").forEach(m=>m.classList.remove("active")); }
+  function calcElasticity() {
+    const oldP=Number($("#oldP").value), newP=Number($("#newP").value), oldQ=Number($("#oldQ").value), newQ=Number($("#newQ").value);
+    const pchg = ((newP-oldP)/oldP)*100, qchg = ((newQ-oldQ)/oldQ)*100, e = Math.abs(qchg/pchg);
+    $("#elasticityResult").innerHTML = Number.isFinite(e) ? `<strong>Elasticity = ${e.toFixed(2)}</strong><p>Quantity changed ${qchg.toFixed(1)}%; price changed ${pchg.toFixed(1)}%. Demand is ${e>1?"elastic":e<1?"inelastic":"unit elastic"}.</p>` : "Enter nonzero starting values.";
+  }
+  function retrySame() {
+    const ids = currentQuiz.same;
+    currentQuiz.questions = ids.map(id => questionBank.find(q=>q.id===id)).filter(Boolean).map(q=>({...q, choices:shuffle(q.choices)}));
+    currentQuiz.index=0; currentQuiz.answers=[]; currentQuiz.start=Date.now(); currentQuiz.done=false; renderQuizQuestion();
+  }
+  function retryMissed() {
+    const ids = currentQuiz.answers.filter(a=>!a.correct).map(a=>a.id);
+    if (!ids.length) return;
+    currentQuiz.questions = ids.map(id => questionBank.find(q=>q.id===id)).filter(Boolean).map(q=>({...q, choices:shuffle(q.choices)}));
+    currentQuiz.index=0; currentQuiz.answers=[]; currentQuiz.start=Date.now(); currentQuiz.done=false; renderQuizQuestion();
+  }
+  function smartQuiz() {
+    showView("quiz");
+    setTimeout(() => startQuiz(false, { source:"weak", unit:activeUnit, amount:15, difficulty:"Mixed difficulty", mode:"Study mode", order:"missed", timer:"none", customTimer:45, final:false }), 0);
+  }
+  function randomQuestion() {
+    showView("quiz");
+    setTimeout(() => startQuiz(false, { source:"mixed", unit:activeUnit, amount:1, difficulty:"Mixed difficulty", mode:"Study mode", order:"random", timer:"none", customTimer:45, final:false }), 0);
+  }
+  function clearProgress() {
+    if (!confirm("Clear all saved lessons, quiz history, missed questions, flashcards, streaks, and badges?")) return;
+    localStorage.removeItem(STORE_KEY);
+    Object.assign(state, loadState());
+    showView("home");
+  }
+  function exportProgress(){ download("ap-micro-progress.json", JSON.stringify(state,null,2)); }
+  function exportHistory(){ download("ap-micro-quiz-history.json", JSON.stringify(state.attempts || [],null,2)); }
+  function importProgress(){
+    try { const val = JSON.parse($("#importBox").value); Object.assign(state, val); saveState(); alert("Progress imported."); renderProgress(); }
+    catch { alert("Import failed. Check that the JSON is valid."); }
+  }
+  function deleteHistory(){ if(confirm("Delete quiz history and missed-question records?")) { state.attempts=[]; state.missed={}; saveState(); renderHistory(); } }
+  function download(name, text) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], {type:"application/json"}));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
+  }
+  function reviewAttempt(id) {
+    const a = (state.attempts||[]).find(x=>x.id===id); if (!a) return;
+    $("#historyView").innerHTML = `<div class="section-title"><h2>Attempt Review</h2><button data-view="history">Back to history</button></div>${a.answers.map(ans=>`<article class="card"><span class="pill">${ans.correct?"Correct":"Missed"} • Unit ${ans.unit}</span><h3>${esc(ans.topic)}</h3><p>${esc(ans.stem)}</p><p class="muted">Your answer: ${esc(ans.selected)}<br>Correct: ${esc(ans.correctAnswer)}</p></article>`).join("")}`;
+  }
+  function openCommand() {
+    const cmds = [
+      ...pages.map(p => ({ label:p[2], run:()=>showView(p[0]) })),
+      ...units.map(u => ({ label:`Study Unit ${u.id}: ${u.title}`, run:()=>{activeUnit=u.id; showView("lessons");} })),
+      ...graphs.map(g => ({ label:`Graph: ${g[1]}`, run:()=>showView("graphs") }))
+    ];
+    const render = () => {
+      const q = ($("#commandSearch").value || "").toLowerCase();
+      $("#commandList").innerHTML = cmds.filter(c=>c.label.toLowerCase().includes(q)).slice(0,20).map((c,i)=>`<button data-cmd="${i}">${esc(c.label)}</button>`).join("");
+      $$("#commandList button").forEach((b,i)=>b.onclick=()=>{ cmds.filter(c=>c.label.toLowerCase().includes(q))[i].run(); closeModals(); });
+    };
+    $("#commandModal").classList.add("active");
+    $("#commandSearch").value = "";
+    $("#commandSearch").oninput = render;
+    render();
+    setTimeout(()=>$("#commandSearch").focus(), 20);
+  }
+  function confetti() {
+    for (let i=0;i<70;i++) {
+      const d=document.createElement("div");
+      d.className="confetti";
+      d.style.left=Math.random()*100+"vw";
+      d.style.top="-20px";
+      d.style.background=[unitColors[i%6],"#fff","#f5c542"][i%3];
+      d.style.animationDelay=Math.random()*.35+"s";
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(),2200);
+    }
+  }
+
+  function init() {
+    renderShared();
+    renderNav("home");
+    renderHome();
+    bindEvents();
+  }
+  init();
+  </script>
+</body>
+</html>
