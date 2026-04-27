@@ -415,27 +415,193 @@
   ].map((u, i) => ({ ...u, color: unitColors[i] }));
 
   const formulas = [
-    ["Opportunity cost", "What you give up / What you gain", "If 4 bikes are sacrificed to make 2 kayaks, OC = 2 bikes per kayak.", 1],
-    ["Total revenue", "TR = P × Q", "At $8 and 50 units, TR = $400.", 2],
-    ["Profit", "Profit = TR - TC", "TR $900 minus TC $760 gives profit of $140.", 3],
-    ["Average total cost", "ATC = TC / Q", "TC $500 over 25 units gives ATC $20.", 3],
-    ["Average fixed cost", "AFC = FC / Q", "FC $120 over 30 units gives AFC $4.", 3],
-    ["Average variable cost", "AVC = VC / Q", "VC $360 over 30 units gives AVC $12.", 3],
-    ["Marginal cost", "MC = ΔTC / ΔQ", "TC rises $45 when output rises 3, so MC = $15.", 3],
-    ["Marginal revenue", "MR = ΔTR / ΔQ", "TR rises from $200 to $236 over 4 units, MR = $9.", 3],
-    ["Price elasticity of demand", "Ed = |%ΔQd / %ΔP|", "Q falls 20% when P rises 10%, Ed = 2 elastic.", 2],
-    ["Price elasticity of supply", "Es = %ΔQs / %ΔP", "Qs rises 15% after price rises 5%, Es = 3.", 2],
-    ["Cross-price elasticity", "Exy = %ΔQx / %ΔPy", "Positive means substitutes; negative means complements.", 2],
-    ["Income elasticity", "Ei = %ΔQd / %ΔIncome", "Negative income elasticity identifies an inferior good.", 2],
-    ["Consumer surplus", "CS = 1/2 × base × height", "Triangle above price and below demand.", 2],
-    ["Producer surplus", "PS = 1/2 × base × height", "Triangle below price and above supply.", 2],
-    ["Deadweight loss", "DWL = 1/2 × base × height", "Lost surplus from underproduction or overproduction.", 2],
-    ["Tax wedge", "Tax = Price buyers pay - Price sellers receive", "If buyers pay $11 and sellers keep $7, wedge is $4.", 2],
-    ["Marginal revenue product", "MRP = MP × MR", "If MP is 6 and MR is $9, MRP is $54.", 5],
-    ["Marginal resource cost", "MRC = ΔTotal resource cost / ΔResource quantity", "Hire labor while MRP ≥ MRC.", 5],
-    ["Least-cost rule", "MPx / Px = MPy / Py", "Equal marginal product per dollar across inputs.", 5],
-    ["Markup rule", "P > MR when demand slopes downward", "A monopolist lowers price on all units to sell more.", 4]
-  ];
+  [
+    "Opportunity cost",
+    "OC = what is given up / what is gained",
+    "If 20 units of B are given up to make 40 units of A, OC of 1 A = 20/40 = 0.5 B.",
+    1
+  ],
+  [
+    "Percentage change",
+    "%Δ = (new - old) / old × 100",
+    "Quantity falls from 200 to 180: (180-200)/200 = -10%.",
+    2
+  ],
+  [
+    "Midpoint percentage change",
+    "%ΔQ = (Q2-Q1) / ((Q1+Q2)/2) × 100",
+    "From 500 to 600: 100/550 = 18.18%.",
+    2
+  ],
+  [
+    "Equilibrium condition",
+    "Qd = Qs",
+    "Set demand equal to supply, solve for price, then substitute to find quantity.",
+    2
+  ],
+  [
+    "Total revenue",
+    "TR = P × Q",
+    "At $8 and 50 units, TR = $400.",
+    2
+  ],
+  [
+    "Price elasticity of demand",
+    "Ed = |%ΔQd / %ΔP|",
+    "If Qd falls 20% when price rises 10%, Ed = 2, elastic.",
+    2
+  ],
+  [
+    "Price elasticity of supply",
+    "Es = %ΔQs / %ΔP",
+    "If Qs rises 15% when price rises 5%, Es = 3, elastic.",
+    2
+  ],
+  [
+    "Cross-price elasticity",
+    "Exy = %ΔQx / %ΔPy",
+    "Positive means substitutes; negative means complements.",
+    2
+  ],
+  [
+    "Income elasticity",
+    "Ei = %ΔQd / %ΔIncome",
+    "Negative income elasticity means an inferior good.",
+    2
+  ],
+  [
+    "Consumer surplus",
+    "CS = 1/2 × base × height",
+    "Area below demand and above price.",
+    2
+  ],
+  [
+    "Producer surplus",
+    "PS = 1/2 × base × height",
+    "Area above supply and below price.",
+    2
+  ],
+  [
+    "Deadweight loss",
+    "DWL = 1/2 × base × height",
+    "Lost surplus from trades that no longer happen.",
+    2
+  ],
+  [
+    "Tax wedge",
+    "Tax = price buyers pay - price sellers receive",
+    "If buyers pay $11 and sellers receive $7, tax wedge = $4.",
+    2
+  ],
+  [
+    "Total cost",
+    "TC = FC + VC",
+    "Fixed cost $100 plus variable cost $300 gives TC $400.",
+    3
+  ],
+  [
+    "Profit",
+    "π = TR - TC",
+    "TR $900 minus TC $760 gives profit $140.",
+    3
+  ],
+  [
+    "Average fixed cost",
+    "AFC = FC / Q",
+    "FC $120 over 30 units gives AFC $4.",
+    3
+  ],
+  [
+    "Average variable cost",
+    "AVC = VC / Q",
+    "VC $360 over 30 units gives AVC $12.",
+    3
+  ],
+  [
+    "Average total cost",
+    "ATC = TC / Q = AFC + AVC",
+    "TC $500 over 25 units gives ATC $20.",
+    3
+  ],
+  [
+    "Marginal cost",
+    "MC = ΔTC / ΔQ",
+    "TC rises $45 when output rises 3, so MC = $15.",
+    3
+  ],
+  [
+    "Marginal revenue",
+    "MR = ΔTR / ΔQ",
+    "TR rises from $200 to $236 over 4 units, MR = $9.",
+    3
+  ],
+  [
+    "Profit per unit",
+    "Profit per unit = P - ATC",
+    "If P = $10 and ATC = $12, loss is $2 per unit.",
+    3
+  ],
+  [
+    "Competitive output rule",
+    "Produce where P = MR = MC, if P ≥ AVC",
+    "If P is above AVC but below ATC, produce to minimize losses.",
+    3
+  ],
+  [
+    "Monopoly output rule",
+    "Choose Q where MR = MC; price from demand",
+    "A monopolist never charges the price from the MR curve.",
+    4
+  ],
+  [
+    "Markup",
+    "Markup = P - MC",
+    "Market power allows P > MC.",
+    4
+  ],
+  [
+    "Marginal revenue product",
+    "MRP = MP × MR",
+    "If MP = 6 and MR = $9, MRP = $54.",
+    5
+  ],
+  [
+    "Marginal resource cost",
+    "MRC = ΔTotal resource cost / ΔResource quantity",
+    "Hire labor while MRP ≥ MRC.",
+    5
+  ],
+  [
+    "Least-cost rule",
+    "MPL/PL = MPK/PK",
+    "Equal marginal product per dollar across inputs.",
+    5
+  ],
+  [
+    "Profit-max hiring rule",
+    "MRP = MRC",
+    "A firm hires the last worker whose added revenue equals added resource cost.",
+    5
+  ],
+  [
+    "Externality efficiency rule",
+    "MSB = MSC",
+    "The socially efficient quantity is where marginal social benefit equals marginal social cost.",
+    6
+  ],
+  [
+    "Negative externality correction",
+    "Tax ≈ external cost per unit",
+    "A Pigouvian tax shifts private cost toward social cost.",
+    6
+  ],
+  [
+    "Positive externality correction",
+    "Subsidy ≈ external benefit per unit",
+    "A corrective subsidy raises output toward the efficient quantity.",
+    6
+  ]
+];
 
   const graphs = [
     ["ppc", "PPC", 1, "A bowed-out PPC shows increasing opportunity cost as resources are less adaptable.", "When comparing points, name the opportunity cost and whether the point is efficient, inefficient, or unattainable."],
@@ -475,90 +641,1342 @@
   function today() { return new Date().toISOString().slice(0,10); }
   function minutes(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
 
-  function buildLessons(unit) {
-    const heads = ["Core idea", "How the model works", "Graph or table reading", "Decision rule", "Market intuition", "AP free-response moves", "Why this matters", "Quick check"];
-    return heads.map((h, i) => ({
-      title: h,
-      body: `${unit.title} uses ${unit.topics[i % unit.topics.length]} to explain how people, firms, or governments respond to incentives. On the AP exam, translate the story into a model first, then state the direction of change and the economic reason.`,
-      bullets: [
-        `Key concept: ${unit.topics[(i + 1) % unit.topics.length]} changes choices at the margin.`,
-        `Mini example: if ${unit.topics[(i + 2) % unit.topics.length]} changes, compare the new benefit with the new cost before predicting behavior.`,
-        `Graph note: label axes, curves, equilibrium or decision point, and any shifted curve.`,
-        `Common trap: mixing a movement along a curve with a shift of the whole curve.`
+
+  const TERM_DEFS = {
+  "Scarcity": "The basic economic problem that unlimited wants exceed limited resources, forcing choices and trade-offs.",
+  "Opportunity Cost": "The value of the next-best alternative given up when a choice is made.",
+  "Production Possibilities Curve": "A model showing the maximum combinations of two goods an economy can produce with given resources and technology.",
+  "Efficiency": "Using resources so that society cannot produce more of one good without giving up some of another good.",
+  "Inefficiency": "Producing inside the PPC because resources are unemployed, misallocated, or not used fully.",
+  "Unattainable Point": "A point outside the PPC that cannot be produced with current resources and technology.",
+  "Comparative Advantage": "The ability to produce a good at a lower opportunity cost than another producer.",
+  "Absolute Advantage": "The ability to produce more output with the same resources or the same output with fewer resources.",
+  "Specialization": "Focusing production on the good or task for which a producer has comparative advantage.",
+  "Terms of Trade": "The exchange ratio at which two parties trade; mutually beneficial when it lies between their opportunity costs.",
+  "Marginal Analysis": "Decision-making by comparing the additional benefit and additional cost of one more unit.",
+  "Marginal Benefit": "The additional benefit gained from consuming or producing one more unit.",
+  "Marginal Cost": "The additional cost of producing or consuming one more unit.",
+  "Ceteris Paribus": "The assumption that all other relevant factors are held constant while one variable changes.",
+  "Incentive": "A reward or penalty that changes the costs or benefits of a decision and influences behavior.",
+  "Positive Statement": "A factual claim that can be tested with evidence; it describes what is.",
+  "Normative Statement": "A value-based claim about what should happen; it depends on opinion or judgment.",
+  "Resource": "An input used to produce goods and services, including land, labor, capital, and entrepreneurship.",
+  "Land": "Natural resources used in production, such as soil, minerals, water, forests, and energy resources.",
+  "Labor": "Human effort, time, and skills used to produce goods and services.",
+  "Capital": "Human-made tools, machines, buildings, and equipment used to produce goods and services.",
+  "Entrepreneurship": "The ability to organize resources, take risk, and innovate to create goods or services.",
+  "Product Market": "The market where households buy finished goods and services from firms.",
+  "Factor Market": "The market where firms buy productive resources from households, such as labor and capital.",
+  "Circular Flow": "A model showing money, goods, services, and resources flowing between households and firms.",
+  "Demand": "The relationship between price and the quantity consumers are willing and able to buy, holding other factors constant.",
+  "Quantity Demanded": "The specific amount consumers will buy at one particular price.",
+  "Law of Demand": "As price rises, quantity demanded falls; as price falls, quantity demanded rises, ceteris paribus.",
+  "Demand Shifter": "A non-price factor that changes demand, such as income, tastes, expectations, related-good prices, or number of buyers.",
+  "Supply": "The relationship between price and the quantity producers are willing and able to sell, holding other factors constant.",
+  "Quantity Supplied": "The specific amount producers will sell at one particular price.",
+  "Law of Supply": "As price rises, quantity supplied rises; as price falls, quantity supplied falls, ceteris paribus.",
+  "Supply Shifter": "A non-price factor that changes supply, such as input costs, technology, taxes, subsidies, expectations, or number of sellers.",
+  "Equilibrium": "The market outcome where quantity demanded equals quantity supplied.",
+  "Shortage": "A situation where quantity demanded exceeds quantity supplied at a price below equilibrium.",
+  "Surplus": "A situation where quantity supplied exceeds quantity demanded at a price above equilibrium.",
+  "Price Ceiling": "A legal maximum price; binding only when set below equilibrium, creating a shortage.",
+  "Price Floor": "A legal minimum price; binding only when set above equilibrium, creating a surplus.",
+  "Binding Control": "A price control that actually changes the market outcome because it prevents the equilibrium price.",
+  "Price Elasticity of Demand": "A measure of how responsive quantity demanded is to a change in price.",
+  "Price Elasticity of Supply": "A measure of how responsive quantity supplied is to a change in price.",
+  "Total Revenue Test": "A method using price and total revenue changes to identify whether demand is elastic, inelastic, or unit elastic.",
+  "Cross-Price Elasticity": "A measure of how the quantity demanded of one good responds to a price change of another good.",
+  "Income Elasticity": "A measure of how quantity demanded responds to a change in consumer income.",
+  "Normal Good": "A good for which demand increases when income rises.",
+  "Inferior Good": "A good for which demand decreases when income rises.",
+  "Consumer Surplus": "The difference between what buyers are willing to pay and what they actually pay.",
+  "Producer Surplus": "The difference between the price sellers receive and the minimum price they were willing to accept.",
+  "Tax Incidence": "The division of a tax burden between buyers and sellers; the less elastic side bears more.",
+  "Deadweight Loss": "The loss of total surplus from trades that do not occur because of a market distortion.",
+  "Total Product": "The total output produced by a firm from a given amount of inputs.",
+  "Marginal Product": "The additional output produced by using one more unit of an input.",
+  "Diminishing Marginal Returns": "The point where adding more of a variable input to fixed inputs increases output by smaller amounts.",
+  "Fixed Cost": "A cost that does not change with output in the short run.",
+  "Variable Cost": "A cost that changes as output changes.",
+  "Total Cost": "The sum of fixed cost and variable cost.",
+  "Average Fixed Cost": "Fixed cost divided by output; it falls as output rises.",
+  "Average Variable Cost": "Variable cost divided by output.",
+  "Average Total Cost": "Total cost divided by output; also AFC plus AVC.",
+  "Economies of Scale": "Long-run average total cost falls as output expands.",
+  "Diseconomies of Scale": "Long-run average total cost rises as output expands.",
+  "Perfect Competition": "A market structure with many sellers, identical products, free entry and exit, and price-taking firms.",
+  "Price Taker": "A firm that must accept the market price because it is too small to influence price.",
+  "Marginal Revenue": "The additional revenue from selling one more unit of output.",
+  "Profit Maximization": "Choosing the output where marginal revenue equals marginal cost, if producing is worthwhile.",
+  "Economic Profit": "Total revenue minus explicit and implicit costs.",
+  "Normal Profit": "Zero economic profit; the firm earns exactly enough to cover all opportunity costs.",
+  "Shutdown Rule": "In the short run, produce if price is at least AVC; shut down if price is below AVC.",
+  "Break-Even Point": "The output or price where total revenue equals total cost; in perfect competition, P equals minimum ATC.",
+  "Short Run": "A period where at least one input is fixed.",
+  "Long Run": "A period long enough for all inputs to be variable and for firms to enter or exit.",
+  "Allocative Efficiency": "Producing the quantity society values most, where price equals marginal cost or MSB equals MSC.",
+  "Productive Efficiency": "Producing at the lowest possible average total cost.",
+  "Entry and Exit": "The long-run movement of firms into profitable markets and out of loss-making markets.",
+  "Imperfect Competition": "Market structures where firms have some market power and face downward-sloping demand.",
+  "Market Power": "The ability of a firm to influence the price of its product.",
+  "Monopoly": "A market with one seller, no close substitutes, and barriers to entry.",
+  "Barrier to Entry": "A factor that prevents or discourages new firms from entering a market.",
+  "Natural Monopoly": "A monopoly that arises when one firm can supply the market at lower average cost than multiple firms.",
+  "Patent": "A legal right that gives an inventor temporary exclusive control over producing or selling an invention.",
+  "Price Maker": "A firm with market power that chooses price by choosing output on its demand curve.",
+  "Price Discrimination": "Charging different prices to different buyers for the same good when cost differences do not justify the price difference.",
+  "Monopolistic Competition": "A market structure with many firms, differentiated products, easy entry, and some price-setting power.",
+  "Product Differentiation": "Making a product distinct through quality, features, location, service, or branding.",
+  "Excess Capacity": "Producing less than the output that minimizes ATC, common in monopolistic competition.",
+  "Oligopoly": "A market dominated by a few interdependent firms.",
+  "Interdependence": "A situation where one firm’s best choice depends on how rival firms react.",
+  "Collusion": "Firms cooperating to raise prices or restrict output, often illegally.",
+  "Cartel": "A group of firms that formally agree to act like a monopoly by limiting output or fixing prices.",
+  "Game Theory": "A tool for analyzing strategic decisions when outcomes depend on the choices of others.",
+  "Payoff Matrix": "A table showing the outcomes for each player under different strategy combinations.",
+  "Dominant Strategy": "A strategy that gives a player the best outcome regardless of what the other player does.",
+  "Nash Equilibrium": "An outcome where each player chooses the best response to the other player’s choice.",
+  "Prisoner's Dilemma": "A game where individual incentives lead players to a worse joint outcome than cooperation would.",
+  "Concentration Ratio": "The percentage of industry sales controlled by the largest firms.",
+  "Antitrust Policy": "Government policy designed to prevent anticompetitive behavior and preserve competition.",
+  "Lerner Index": "A measure of market power based on the markup of price over marginal cost.",
+  "Regulation": "Government rules that influence firm behavior, prices, entry, quality, or market outcomes.",
+  "Derived Demand": "Demand for a resource that comes from demand for the final good the resource helps produce.",
+  "Marginal Product of Labor": "The additional output produced by hiring one more worker.",
+  "Marginal Revenue Product": "The additional revenue generated by employing one more unit of a resource; MRP = MP × MR.",
+  "Marginal Resource Cost": "The additional cost of hiring one more unit of a resource.",
+  "Labor Demand": "The relationship between the wage and the quantity of labor firms want to hire.",
+  "Labor Supply": "The relationship between the wage and the quantity of labor workers are willing to offer.",
+  "Wage": "The price paid for labor services.",
+  "Human Capital": "The education, training, skills, and experience that increase worker productivity.",
+  "Compensating Differential": "A wage difference that compensates workers for job risk, difficulty, or undesirable conditions.",
+  "Least-Cost Rule": "A firm minimizes cost when the marginal product per dollar is equal across inputs.",
+  "Profit-Maximizing Hiring": "A firm hires a resource up to the point where MRP equals MRC.",
+  "Substitution Effect": "A change in behavior caused by one option becoming relatively cheaper or more expensive.",
+  "Output Effect": "A change in input demand caused by a change in output production.",
+  "Monopsony": "A market with a single buyer of a resource, giving the buyer wage-setting power.",
+  "Union": "A worker organization that bargains collectively over wages and working conditions.",
+  "Minimum Wage": "A legal price floor in the labor market.",
+  "Economic Rent": "Payment to a resource above the minimum needed to keep it in its current use.",
+  "Capital Market": "A market for borrowing, lending, and financing investment in physical or financial capital.",
+  "Land Market": "A market for natural resources used in production.",
+  "Resource Supply": "The relationship between resource price and the quantity of a resource offered for production.",
+  "Resource Demand": "The relationship between resource price and the quantity firms want to employ.",
+  "Productivity": "Output per unit of input.",
+  "Marginal Productivity Theory": "The idea that resources are paid according to the value of their marginal product in competitive markets.",
+  "Factor Income": "Income earned from supplying factors of production, such as wages, rent, interest, and profit.",
+  "Market Failure": "A situation where an unregulated market produces an inefficient outcome.",
+  "Externality": "A cost or benefit of production or consumption that affects a third party outside the transaction.",
+  "Negative Externality": "A spillover cost imposed on others, causing market output to be greater than the efficient output.",
+  "Positive Externality": "A spillover benefit received by others, causing market output to be less than the efficient output.",
+  "Marginal Social Cost": "The full additional cost to society of producing one more unit, including private and external costs.",
+  "Marginal Social Benefit": "The full additional benefit to society of consuming one more unit, including private and external benefits.",
+  "Marginal Private Cost": "The additional cost paid by the producer or consumer making the decision.",
+  "Marginal Private Benefit": "The additional benefit received by the buyer or decision maker.",
+  "Pigouvian Tax": "A tax on a good with a negative externality designed to make private decision makers face social cost.",
+  "Corrective Subsidy": "A payment that encourages activity with a positive externality by raising private benefit or lowering private cost.",
+  "Public Good": "A good that is nonrival and nonexcludable, such as national defense.",
+  "Private Good": "A good that is rival and excludable, such as a sandwich.",
+  "Club Good": "A good that is excludable but nonrival until congestion, such as streaming access or a toll road with no traffic.",
+  "Common Resource": "A good that is rival but difficult to exclude people from using, such as ocean fish.",
+  "Nonrival": "One person’s consumption does not reduce the amount available for others.",
+  "Nonexcludable": "It is difficult or impossible to prevent nonpayers from using the good.",
+  "Free-Rider Problem": "People benefit from a good without paying, causing private markets to underprovide it.",
+  "Tragedy of the Commons": "Overuse of a common resource because individuals ignore the costs imposed on others.",
+  "Asymmetric Information": "A situation where one party in a transaction knows more than the other.",
+  "Adverse Selection": "A hidden-information problem that occurs before a transaction, attracting high-risk participants.",
+  "Moral Hazard": "A hidden-action problem that occurs after a transaction when protection from risk changes behavior.",
+  "Property Rights": "Legal rights to own, use, and transfer resources or goods.",
+  "Coase Theorem": "The idea that private bargaining can solve externalities if property rights are clear and transaction costs are low.",
+  "Government Failure": "When government intervention creates inefficiency or makes an existing problem worse.",
+  "Cost-Benefit Analysis": "A comparison of the total expected benefits and costs of a policy or project."
+};
+
+  const UNIT_LESSONS = {
+  "1": [
+    [
+      "Scarcity and choice",
+      "Economics begins with scarcity: wants are unlimited but resources are limited, so every choice has a trade-off.",
+      [
+        "Resources include land, labor, capital, and entrepreneurship.",
+        "The real cost of a choice is the next-best alternative sacrificed.",
+        "Positive statements can be tested; normative statements are value judgments.",
+        "AP trap: money price is not always the full opportunity cost."
       ]
-    }));
+    ],
+    [
+      "PPC basics",
+      "The production possibilities curve shows maximum output combinations with fixed resources and technology.",
+      [
+        "Points on the PPC are efficient; points inside are inefficient; points outside are unattainable.",
+        "A straight PPC means constant opportunity cost; bowed-out means increasing opportunity cost.",
+        "Economic growth shifts the PPC outward.",
+        "AP trap: moving along the PPC changes allocation; shifting the PPC changes productive capacity."
+      ]
+    ],
+    [
+      "Opportunity cost on a PPC",
+      "Opportunity cost is calculated as what is given up divided by what is gained.",
+      [
+        "OC of Good A in terms of B = B forgone / A gained.",
+        "Use units in the answer, such as '2 units of B per unit of A'.",
+        "Increasing opportunity cost happens when resources are not equally suited to both goods.",
+        "AP trap: flip the ratio only when the question asks for the other good."
+      ]
+    ],
+    [
+      "Comparative advantage",
+      "Comparative advantage determines specialization because it compares opportunity costs, not total output.",
+      [
+        "A producer can have absolute advantage in both goods but cannot have comparative advantage in both goods.",
+        "Specialization and trade can increase total output.",
+        "Terms of trade must fall between opportunity costs to benefit both sides.",
+        "AP trap: absolute advantage answers 'who produces more'; comparative advantage answers 'who gives up less'."
+      ]
+    ],
+    [
+      "Circular flow and markets",
+      "The circular flow model shows households and firms interacting in product and factor markets.",
+      [
+        "Households buy goods in product markets and sell resources in factor markets.",
+        "Firms sell goods in product markets and buy resources in factor markets.",
+        "Money flows opposite goods/resources.",
+        "AP trap: labor demand comes from firms, not households."
+      ]
+    ],
+    [
+      "Marginal thinking",
+      "Rational decision-makers continue an activity while marginal benefit is at least marginal cost.",
+      [
+        "Marginal means additional or one more.",
+        "Sunk costs should not control current decisions.",
+        "Incentives change behavior by changing marginal benefits or costs.",
+        "AP trap: total benefit can rise while marginal benefit falls."
+      ]
+    ],
+    [
+      "Economic systems",
+      "Traditional, command, market, and mixed economies answer what, how, and for whom to produce differently.",
+      [
+        "Market systems rely heavily on prices and voluntary exchange.",
+        "Command systems rely heavily on government planning.",
+        "Mixed economies use markets with government intervention.",
+        "AP trap: mixed economy does not mean government controls everything."
+      ]
+    ],
+    [
+      "Quick check",
+      "For any Unit 1 problem, identify the trade-off, model, and exact opportunity cost before choosing an answer.",
+      [
+        "Write the ratio with the correct units.",
+        "Label PPC axes clearly.",
+        "Separate shifts of PPC from movements along PPC.",
+        "Use comparative advantage for trade decisions."
+      ]
+    ]
+  ],
+  "2": [
+    [
+      "Demand vs quantity demanded",
+      "Demand is the whole curve; quantity demanded is one point on that curve.",
+      [
+        "Own-price changes cause movement along demand.",
+        "Income, tastes, expectations, related-good prices, and number of buyers shift demand.",
+        "Normal goods: income up means demand up; inferior goods: income up means demand down.",
+        "AP trap: never say demand changed when only price changed."
+      ]
+    ],
+    [
+      "Supply vs quantity supplied",
+      "Supply is the whole curve; quantity supplied is one point on that curve.",
+      [
+        "Own-price changes cause movement along supply.",
+        "Input costs, technology, taxes, subsidies, expectations, and number of sellers shift supply.",
+        "Lower input costs shift supply right.",
+        "AP trap: a change in production cost shifts supply, not demand."
+      ]
+    ],
+    [
+      "Equilibrium",
+      "Equilibrium occurs where quantity demanded equals quantity supplied.",
+      [
+        "Shortage: Qd > Qs, usually below equilibrium price.",
+        "Surplus: Qs > Qd, usually above equilibrium price.",
+        "Markets tend to move toward equilibrium through price changes.",
+        "AP trap: equilibrium quantity changes only after you analyze both curves."
+      ]
+    ],
+    [
+      "Double shifts",
+      "When both demand and supply shift, one variable may be indeterminate.",
+      [
+        "Demand right increases P and Q.",
+        "Supply right lowers P and raises Q.",
+        "If both shift right, Q rises but P depends on the larger shift.",
+        "AP trap: do not force a definite answer when the model says indeterminate."
+      ]
+    ],
+    [
+      "Elasticity",
+      "Elasticity measures responsiveness using percentage changes.",
+      [
+        "PED > 1 is elastic; PED < 1 is inelastic; PED = 1 is unit elastic.",
+        "If demand is elastic, price and total revenue move in opposite directions.",
+        "If demand is inelastic, price and total revenue move in the same direction.",
+        "AP trap: slope and elasticity are not the same thing."
+      ]
+    ],
+    [
+      "Price controls",
+      "Binding price ceilings and floors prevent the market from reaching equilibrium.",
+      [
+        "Ceiling below equilibrium creates shortage.",
+        "Floor above equilibrium creates surplus.",
+        "Nonbinding controls do not change the market outcome.",
+        "AP trap: ceilings above equilibrium and floors below equilibrium are ineffective."
+      ]
+    ],
+    [
+      "Taxes and surplus",
+      "Taxes create a wedge, reduce quantity, and cause deadweight loss.",
+      [
+        "Buyers pay more and sellers receive less after a tax.",
+        "The less elastic side bears more tax burden.",
+        "CS and PS usually fall; government revenue may rise.",
+        "AP trap: legal responsibility for paying the tax does not determine burden."
+      ]
+    ],
+    [
+      "Market efficiency",
+      "Competitive equilibrium maximizes total surplus when there are no externalities or market failures.",
+      [
+        "Consumer surplus is below demand and above price.",
+        "Producer surplus is above supply and below price.",
+        "Deadweight loss is lost surplus from trades that no longer occur.",
+        "AP trap: allocative efficiency is about the right quantity, not just the lowest cost."
+      ]
+    ]
+  ],
+  "3": [
+    [
+      "Production in the short run",
+      "The short run has at least one fixed input, so adding variable inputs eventually causes diminishing marginal returns.",
+      [
+        "Total product rises as output increases, but marginal product can fall.",
+        "Diminishing marginal returns begin when marginal product starts decreasing.",
+        "Fixed inputs make short-run cost curves U-shaped.",
+        "AP trap: diminishing marginal returns does not mean total product must fall immediately."
+      ]
+    ],
+    [
+      "Cost definitions",
+      "Total cost equals fixed cost plus variable cost; average costs divide by output.",
+      [
+        "AFC = FC/Q and falls as Q rises.",
+        "AVC = VC/Q; ATC = TC/Q = AFC + AVC.",
+        "MC = change in TC divided by change in Q.",
+        "AP trap: MC is not TC/Q."
+      ]
+    ],
+    [
+      "Cost curve relationships",
+      "Marginal cost crosses AVC and ATC at their minimum points.",
+      [
+        "If MC is below an average curve, the average falls.",
+        "If MC is above an average curve, the average rises.",
+        "AFC continuously falls as output rises.",
+        "AP trap: MC does not cross AFC at its minimum."
+      ]
+    ],
+    [
+      "Perfect competition",
+      "A perfectly competitive firm is a price taker with P = MR = demand for the firm.",
+      [
+        "The firm chooses Q where MR = MC.",
+        "Market demand and supply determine price.",
+        "The individual firm cannot lower price to sell more in the model.",
+        "AP trap: firm demand is horizontal, but market demand slopes downward."
+      ]
+    ],
+    [
+      "Profit and loss",
+      "Profit per unit equals P - ATC; total profit equals (P - ATC) × Q.",
+      [
+        "If P > ATC, the firm earns economic profit.",
+        "If P = ATC, the firm earns normal profit.",
+        "If P < ATC, the firm has a loss.",
+        "AP trap: zero economic profit still includes normal profit."
+      ]
+    ],
+    [
+      "Shutdown rule",
+      "In the short run, a firm produces if price covers average variable cost.",
+      [
+        "If P ≥ AVC, keep producing to cover variable cost and some fixed cost.",
+        "If P < AVC, shut down because revenue does not cover variable cost.",
+        "Fixed costs are paid even if the firm shuts down in the short run.",
+        "AP trap: compare P to AVC for shutdown, not ATC."
+      ]
+    ],
+    [
+      "Long-run equilibrium",
+      "Entry and exit drive perfect competition to zero economic profit in the long run.",
+      [
+        "Positive profit attracts entry, increasing supply and lowering price.",
+        "Losses cause exit, decreasing supply and raising price.",
+        "Long-run equilibrium: P = MR = MC = minimum ATC.",
+        "AP trap: zero economic profit is not the same as accounting profit of zero."
+      ]
+    ],
+    [
+      "Efficiency in competition",
+      "Perfect competition is productively and allocatively efficient in long-run equilibrium.",
+      [
+        "Productive efficiency: P = minimum ATC.",
+        "Allocative efficiency: P = MC.",
+        "The market produces the socially efficient quantity when there are no externalities.",
+        "AP trap: monopoly usually fails allocative efficiency because P > MC."
+      ]
+    ]
+  ],
+  "4": [
+    [
+      "Market power",
+      "Imperfectly competitive firms face downward-sloping demand and can influence price.",
+      [
+        "To sell more, the firm must lower price.",
+        "MR lies below demand for a single-price seller.",
+        "Market power often comes from barriers to entry or product differentiation.",
+        "AP trap: price comes from demand, not the MR curve."
+      ]
+    ],
+    [
+      "Monopoly output rule",
+      "A monopoly maximizes profit where MR = MC, then charges the price on the demand curve.",
+      [
+        "Monopoly output is lower than the competitive output.",
+        "Monopoly price is higher than marginal cost.",
+        "Monopoly creates deadweight loss.",
+        "AP trap: do not set P = MC for unregulated monopoly."
+      ]
+    ],
+    [
+      "Barriers to entry",
+      "Barriers protect monopoly power by preventing entry.",
+      [
+        "Legal barriers include patents and licenses.",
+        "Natural monopoly comes from economies of scale over the relevant output range.",
+        "Control of a key resource can also create monopoly power.",
+        "AP trap: having one seller alone is not enough; barriers explain why rivals do not enter."
+      ]
+    ],
+    [
+      "Price discrimination",
+      "Price discrimination can increase profit by charging buyers according to willingness to pay.",
+      [
+        "It requires market power, ability to separate buyers, and prevention of resale.",
+        "Perfect price discrimination eliminates consumer surplus.",
+        "Output may increase compared with single-price monopoly.",
+        "AP trap: price discrimination is not based on cost differences."
+      ]
+    ],
+    [
+      "Monopolistic competition",
+      "Many firms sell differentiated products and earn zero economic profit in the long run.",
+      [
+        "Demand is downward sloping because products are differentiated.",
+        "Long-run entry removes economic profit.",
+        "Firms often have excess capacity.",
+        "AP trap: zero economic profit does not mean no advertising or no product variety."
+      ]
+    ],
+    [
+      "Oligopoly",
+      "Oligopoly involves a few interdependent firms, so strategy matters.",
+      [
+        "Firms consider how rivals will respond.",
+        "Collusion can raise joint profits but is unstable.",
+        "Price wars can occur when firms cheat on agreements.",
+        "AP trap: do not use perfect competition rules when firms are strategic."
+      ]
+    ],
+    [
+      "Game theory",
+      "Game theory models choices when each player’s payoff depends on other players’ choices.",
+      [
+        "A dominant strategy is best regardless of the rival’s action.",
+        "Nash equilibrium is mutual best response.",
+        "Prisoner’s dilemma shows individual incentives can prevent cooperation.",
+        "AP trap: dominant strategy and Nash equilibrium are related but not identical."
+      ]
+    ],
+    [
+      "Regulation and antitrust",
+      "Government may regulate monopoly or prevent anticompetitive behavior.",
+      [
+        "Antitrust laws target collusion and mergers that reduce competition.",
+        "Average-cost pricing can let natural monopolies break even.",
+        "Marginal-cost pricing can require subsidies if price is below ATC.",
+        "AP trap: not every large firm is automatically illegal."
+      ]
+    ]
+  ],
+  "5": [
+    [
+      "Derived demand",
+      "Factor demand is derived from demand for the final product the input helps produce.",
+      [
+        "If product demand rises, resource demand usually rises.",
+        "If worker productivity rises, labor demand increases.",
+        "Resource demand depends on marginal revenue product.",
+        "AP trap: firms demand labor; workers supply labor."
+      ]
+    ],
+    [
+      "MRP and MRC",
+      "A profit-maximizing firm hires a resource until MRP equals MRC.",
+      [
+        "MRP = MP × MR.",
+        "In a competitive labor market, MRC equals the wage.",
+        "Hire more workers while MRP > MRC; stop when the next worker would add less revenue than cost.",
+        "AP trap: use marginal values, not total revenue or total product."
+      ]
+    ],
+    [
+      "Labor demand shifts",
+      "Labor demand shifts when output demand, productivity, prices of other inputs, or number of firms changes.",
+      [
+        "Higher product price raises MRP and labor demand.",
+        "Better technology can raise labor demand if it makes workers more productive.",
+        "Substitutes and complements in production can shift demand differently.",
+        "AP trap: a wage change moves along labor demand, not shift it."
+      ]
+    ],
+    [
+      "Labor supply",
+      "Labor supply shows how many workers are willing and able to work at each wage.",
+      [
+        "Higher wages usually increase quantity supplied of labor.",
+        "Nonwage job characteristics can shift labor supply.",
+        "Immigration and demographics can shift labor supply.",
+        "AP trap: wage changes are movements along the labor supply curve."
+      ]
+    ],
+    [
+      "Competitive labor equilibrium",
+      "In competitive labor markets, wage and employment are determined where labor supply equals labor demand.",
+      [
+        "Firms hire where MRP = wage.",
+        "Workers supply labor based on wages and alternatives.",
+        "A binding minimum wage above equilibrium can create unemployment in that market.",
+        "AP trap: labor-market graphs have wage on the vertical axis and quantity of labor on the horizontal axis."
+      ]
+    ],
+    [
+      "Least-cost rule",
+      "A firm minimizes cost by equalizing marginal product per dollar across inputs.",
+      [
+        "MP_L/P_L = MP_K/P_K at the least-cost input combination.",
+        "If one input gives more marginal product per dollar, use more of it and less of the other.",
+        "This rule is about cost minimization, not output price directly.",
+        "AP trap: do not compare MP alone when input prices differ."
+      ]
+    ],
+    [
+      "Monopsony",
+      "A monopsony is a single buyer of labor with wage-setting power.",
+      [
+        "The monopsonist faces an upward-sloping labor supply curve.",
+        "MRC lies above labor supply because hiring more workers requires raising wages.",
+        "Monopsony hires fewer workers and pays lower wages than a competitive labor market.",
+        "AP trap: monopsony is a buyer-side market power model, not monopoly seller power."
+      ]
+    ],
+    [
+      "Human capital and wages",
+      "Human capital increases productivity and can raise wages by increasing MRP.",
+      [
+        "Education and training are investments in human capital.",
+        "Compensating differentials explain wage differences for risk or unpleasant work.",
+        "Wage differences can come from productivity, discrimination, unions, or market power.",
+        "AP trap: higher wages do not always mean workers are being overpaid."
+      ]
+    ]
+  ],
+  "6": [
+    [
+      "Market failure",
+      "Market failure occurs when private markets fail to produce the efficient quantity.",
+      [
+        "Common causes include externalities, public goods, common resources, and asymmetric information.",
+        "Efficiency requires MSB = MSC.",
+        "Government intervention can improve or worsen outcomes.",
+        "AP trap: market failure does not mean the market produces nothing; it means the outcome is inefficient."
+      ]
+    ],
+    [
+      "Negative externalities",
+      "Negative externalities create external costs, so market output is too high.",
+      [
+        "MSC is above MPC/supply.",
+        "The efficient quantity is lower than the market quantity.",
+        "A Pigouvian tax can internalize the external cost.",
+        "AP trap: pollution graphs usually show overproduction, not shortage."
+      ]
+    ],
+    [
+      "Positive externalities",
+      "Positive externalities create external benefits, so market output is too low.",
+      [
+        "MSB is above MPB/demand.",
+        "The efficient quantity is higher than the market quantity.",
+        "A subsidy can encourage more production or consumption.",
+        "AP trap: education and vaccines are common positive externality examples."
+      ]
+    ],
+    [
+      "Public goods",
+      "Public goods are nonrival and nonexcludable, creating a free-rider problem.",
+      [
+        "Nonrival means one person’s use does not reduce another’s.",
+        "Nonexcludable means nonpayers are hard to prevent from using it.",
+        "Private markets tend to underprovide public goods.",
+        "AP trap: free goods and public goods are not the same thing."
+      ]
+    ],
+    [
+      "Common resources",
+      "Common resources are rival but nonexcludable, so they can be overused.",
+      [
+        "Examples include fisheries, clean air, and shared grazing land.",
+        "The tragedy of the commons occurs when individual users ignore the cost imposed on others.",
+        "Policy tools include quotas, permits, taxes, or property rights.",
+        "AP trap: common resources are not public goods because they are rival."
+      ]
+    ],
+    [
+      "Asymmetric information",
+      "Asymmetric information means one side of a transaction knows more than the other.",
+      [
+        "Adverse selection happens before a transaction due to hidden information.",
+        "Moral hazard happens after a transaction due to hidden action.",
+        "Insurance markets are common examples.",
+        "AP trap: adverse selection and moral hazard are not the same timing problem."
+      ]
+    ],
+    [
+      "Coase theorem",
+      "Private bargaining can solve externalities when property rights are clear and transaction costs are low.",
+      [
+        "The efficient outcome can occur regardless of who initially holds the rights.",
+        "High transaction costs or many affected people make bargaining difficult.",
+        "Government may define property rights to help markets work.",
+        "AP trap: Coase does not say bargaining always works."
+      ]
+    ],
+    [
+      "Policy evaluation",
+      "Government policies should be judged by costs, benefits, incentives, and unintended consequences.",
+      [
+        "Corrective taxes and subsidies target external costs or benefits.",
+        "Command-and-control regulation sets rules or limits directly.",
+        "Cost-benefit analysis compares total expected gains and losses.",
+        "AP trap: government action can create government failure if poorly designed."
+      ]
+    ]
+  ]
+};
+
+  const UNIT_EXAMPLES = {
+  "1": [
+    {
+      "title": "Unit 1 model check",
+      "text": "Economics begins with scarcity: wants are unlimited but resources are limited, so every choice has a trade-off.",
+      "solution": "Name the exact model, identify the curve or rule, then state the direction of change with one economic reason."
+    },
+    {
+      "title": "Unit 1 exam trap",
+      "text": "The production possibilities curve shows maximum output combinations with fixed resources and technology.",
+      "solution": "AP trap: moving along the PPC changes allocation; shifting the PPC changes productive capacity."
+    },
+    {
+      "title": "Unit 1 calculation habit",
+      "text": "For calculation questions, write the formula first, substitute values second, then interpret the result in words.",
+      "solution": "A number alone is not enough on FRQs; include units and economic meaning."
+    },
+    {
+      "title": "Unit 1 graph habit",
+      "text": "For graph questions, label axes, curves, equilibrium or choice point, and any shift or wedge.",
+      "solution": "Correct graphs communicate the model before the written explanation."
+    },
+    {
+      "title": "Unit 1 reasoning habit",
+      "text": "Use marginal reasoning: people and firms respond when benefits, costs, prices, or incentives change.",
+      "solution": "Strong answers connect cause → model change → outcome."
+    }
+  ],
+  "2": [
+    {
+      "title": "Unit 2 model check",
+      "text": "Demand is the whole curve; quantity demanded is one point on that curve.",
+      "solution": "Name the exact model, identify the curve or rule, then state the direction of change with one economic reason."
+    },
+    {
+      "title": "Unit 2 exam trap",
+      "text": "Supply is the whole curve; quantity supplied is one point on that curve.",
+      "solution": "AP trap: a change in production cost shifts supply, not demand."
+    },
+    {
+      "title": "Unit 2 calculation habit",
+      "text": "For calculation questions, write the formula first, substitute values second, then interpret the result in words.",
+      "solution": "A number alone is not enough on FRQs; include units and economic meaning."
+    },
+    {
+      "title": "Unit 2 graph habit",
+      "text": "For graph questions, label axes, curves, equilibrium or choice point, and any shift or wedge.",
+      "solution": "Correct graphs communicate the model before the written explanation."
+    },
+    {
+      "title": "Unit 2 reasoning habit",
+      "text": "Use marginal reasoning: people and firms respond when benefits, costs, prices, or incentives change.",
+      "solution": "Strong answers connect cause → model change → outcome."
+    }
+  ],
+  "3": [
+    {
+      "title": "Unit 3 model check",
+      "text": "The short run has at least one fixed input, so adding variable inputs eventually causes diminishing marginal returns.",
+      "solution": "Name the exact model, identify the curve or rule, then state the direction of change with one economic reason."
+    },
+    {
+      "title": "Unit 3 exam trap",
+      "text": "Total cost equals fixed cost plus variable cost; average costs divide by output.",
+      "solution": "AP trap: MC is not TC/Q."
+    },
+    {
+      "title": "Unit 3 calculation habit",
+      "text": "For calculation questions, write the formula first, substitute values second, then interpret the result in words.",
+      "solution": "A number alone is not enough on FRQs; include units and economic meaning."
+    },
+    {
+      "title": "Unit 3 graph habit",
+      "text": "For graph questions, label axes, curves, equilibrium or choice point, and any shift or wedge.",
+      "solution": "Correct graphs communicate the model before the written explanation."
+    },
+    {
+      "title": "Unit 3 reasoning habit",
+      "text": "Use marginal reasoning: people and firms respond when benefits, costs, prices, or incentives change.",
+      "solution": "Strong answers connect cause → model change → outcome."
+    }
+  ],
+  "4": [
+    {
+      "title": "Unit 4 model check",
+      "text": "Imperfectly competitive firms face downward-sloping demand and can influence price.",
+      "solution": "Name the exact model, identify the curve or rule, then state the direction of change with one economic reason."
+    },
+    {
+      "title": "Unit 4 exam trap",
+      "text": "A monopoly maximizes profit where MR = MC, then charges the price on the demand curve.",
+      "solution": "AP trap: do not set P = MC for unregulated monopoly."
+    },
+    {
+      "title": "Unit 4 calculation habit",
+      "text": "For calculation questions, write the formula first, substitute values second, then interpret the result in words.",
+      "solution": "A number alone is not enough on FRQs; include units and economic meaning."
+    },
+    {
+      "title": "Unit 4 graph habit",
+      "text": "For graph questions, label axes, curves, equilibrium or choice point, and any shift or wedge.",
+      "solution": "Correct graphs communicate the model before the written explanation."
+    },
+    {
+      "title": "Unit 4 reasoning habit",
+      "text": "Use marginal reasoning: people and firms respond when benefits, costs, prices, or incentives change.",
+      "solution": "Strong answers connect cause → model change → outcome."
+    }
+  ],
+  "5": [
+    {
+      "title": "Unit 5 model check",
+      "text": "Factor demand is derived from demand for the final product the input helps produce.",
+      "solution": "Name the exact model, identify the curve or rule, then state the direction of change with one economic reason."
+    },
+    {
+      "title": "Unit 5 exam trap",
+      "text": "A profit-maximizing firm hires a resource until MRP equals MRC.",
+      "solution": "AP trap: use marginal values, not total revenue or total product."
+    },
+    {
+      "title": "Unit 5 calculation habit",
+      "text": "For calculation questions, write the formula first, substitute values second, then interpret the result in words.",
+      "solution": "A number alone is not enough on FRQs; include units and economic meaning."
+    },
+    {
+      "title": "Unit 5 graph habit",
+      "text": "For graph questions, label axes, curves, equilibrium or choice point, and any shift or wedge.",
+      "solution": "Correct graphs communicate the model before the written explanation."
+    },
+    {
+      "title": "Unit 5 reasoning habit",
+      "text": "Use marginal reasoning: people and firms respond when benefits, costs, prices, or incentives change.",
+      "solution": "Strong answers connect cause → model change → outcome."
+    }
+  ],
+  "6": [
+    {
+      "title": "Unit 6 model check",
+      "text": "Market failure occurs when private markets fail to produce the efficient quantity.",
+      "solution": "Name the exact model, identify the curve or rule, then state the direction of change with one economic reason."
+    },
+    {
+      "title": "Unit 6 exam trap",
+      "text": "Negative externalities create external costs, so market output is too high.",
+      "solution": "AP trap: pollution graphs usually show overproduction, not shortage."
+    },
+    {
+      "title": "Unit 6 calculation habit",
+      "text": "For calculation questions, write the formula first, substitute values second, then interpret the result in words.",
+      "solution": "A number alone is not enough on FRQs; include units and economic meaning."
+    },
+    {
+      "title": "Unit 6 graph habit",
+      "text": "For graph questions, label axes, curves, equilibrium or choice point, and any shift or wedge.",
+      "solution": "Correct graphs communicate the model before the written explanation."
+    },
+    {
+      "title": "Unit 6 reasoning habit",
+      "text": "Use marginal reasoning: people and firms respond when benefits, costs, prices, or incentives change.",
+      "solution": "Strong answers connect cause → model change → outcome."
+    }
+  ]
+};
+
+  const HAND_QUESTIONS = [
+  {
+    "id": "",
+    "unit": 1,
+    "topic": "opportunity cost",
+    "type": "calculation",
+    "difficulty": "Easy",
+    "stem": "A worker can produce either 40 units of A or 20 units of B. What is the opportunity cost of 1 A?",
+    "correct": "0.5 units of B",
+    "wrongs": [
+      "2 units of B",
+      "20 units of B",
+      "40 units of B"
+    ],
+    "why": "OC of A = B given up / A gained = 20/40 = 0.5 B."
+  },
+  {
+    "id": "",
+    "unit": 1,
+    "topic": "comparative advantage",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "Which rule decides who should specialize in producing a good?",
+    "correct": "The producer with the lower opportunity cost should specialize.",
+    "wrongs": [
+      "The producer with the higher money cost should specialize.",
+      "The producer with absolute advantage in every good must produce every good.",
+      "The producer with the highest total output always has comparative advantage."
+    ],
+    "why": "Specialization is based on comparative advantage, which means lower opportunity cost."
+  },
+  {
+    "id": "",
+    "unit": 1,
+    "topic": "PPC",
+    "type": "graph",
+    "difficulty": "Medium",
+    "stem": "What causes a movement along a PPC rather than a shift of the PPC?",
+    "correct": "Reallocating existing resources between the two goods.",
+    "wrongs": [
+      "An improvement in technology for both goods.",
+      "A decrease in available labor.",
+      "A natural disaster destroying capital."
+    ],
+    "why": "Moving along the PPC changes the output mix; shifts change productive capacity."
+  },
+  {
+    "id": "",
+    "unit": 1,
+    "topic": "positive and normative",
+    "type": "definition",
+    "difficulty": "Easy",
+    "stem": "Which statement is positive economics?",
+    "correct": "A tax increase will reduce quantity sold in this market.",
+    "wrongs": [
+      "The government should raise taxes.",
+      "A fair economy ought to guarantee jobs.",
+      "Luxury goods should be taxed more heavily."
+    ],
+    "why": "Positive statements are testable claims; 'should' and 'ought' are normative clues."
+  },
+  {
+    "id": "",
+    "unit": 1,
+    "topic": "absolute advantage",
+    "type": "concept",
+    "difficulty": "Easy",
+    "stem": "Absolute advantage is directly related to what?",
+    "correct": "Production efficiency or producing more with the same resources.",
+    "wrongs": [
+      "Lower opportunity cost only.",
+      "Government ownership.",
+      "Consumer satisfaction."
+    ],
+    "why": "Absolute advantage compares productivity, not opportunity cost."
+  },
+  {
+    "id": "",
+    "unit": 2,
+    "topic": "demand shift",
+    "type": "concept",
+    "difficulty": "Easy",
+    "stem": "If consumer income rises and the good is normal, what happens?",
+    "correct": "Demand shifts right.",
+    "wrongs": [
+      "Quantity demanded moves left along the same curve.",
+      "Supply shifts right.",
+      "Demand shifts left."
+    ],
+    "why": "Income is a demand shifter; normal goods have higher demand when income rises."
+  },
+  {
+    "id": "",
+    "unit": 2,
+    "topic": "supply shift",
+    "type": "concept",
+    "difficulty": "Easy",
+    "stem": "A fall in input costs usually causes what?",
+    "correct": "Supply shifts right, price falls, and quantity rises.",
+    "wrongs": [
+      "Demand shifts right and price rises.",
+      "Supply shifts left and quantity falls.",
+      "Only quantity supplied changes with no curve shift."
+    ],
+    "why": "Input costs are supply shifters; lower costs increase supply."
+  },
+  {
+    "id": "",
+    "unit": 2,
+    "topic": "price ceiling",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "A binding price ceiling below equilibrium causes which outcome?",
+    "correct": "A shortage and possible black markets.",
+    "wrongs": [
+      "A surplus and government purchases.",
+      "No effect on the market.",
+      "Producer surplus increases."
+    ],
+    "why": "A ceiling below equilibrium keeps price too low, so Qd exceeds Qs."
+  },
+  {
+    "id": "",
+    "unit": 2,
+    "topic": "income elasticity",
+    "type": "calculation",
+    "difficulty": "Medium",
+    "stem": "Income rises 15% and quantity demanded falls 10%. What is income elasticity?",
+    "correct": "-0.67, so the good is inferior.",
+    "wrongs": [
+      "+0.67, so the good is normal.",
+      "-1.5, so the good is luxury.",
+      "+1.5, so the good is inferior."
+    ],
+    "why": "Income elasticity = %ΔQd/%ΔIncome = -10/15 = -0.67."
+  },
+  {
+    "id": "",
+    "unit": 2,
+    "topic": "consumer surplus",
+    "type": "definition",
+    "difficulty": "Easy",
+    "stem": "Consumer surplus is best defined as what?",
+    "correct": "Willingness to pay minus the price actually paid.",
+    "wrongs": [
+      "Price received minus minimum acceptable price.",
+      "Total revenue minus total cost.",
+      "The tax revenue collected by government."
+    ],
+    "why": "Consumer surplus measures the buyer’s gain from paying less than willingness to pay."
+  },
+  {
+    "id": "",
+    "unit": 2,
+    "topic": "PES",
+    "type": "calculation",
+    "difficulty": "Medium",
+    "stem": "Price rises from $2 to $3 and quantity supplied rises from 500 to 600. Using midpoint, PES is closest to what?",
+    "correct": "0.46",
+    "wrongs": [
+      "0.40",
+      "2.18",
+      "1.20"
+    ],
+    "why": "%ΔQs = 100/550; %ΔP = 1/2.5; PES = 0.1818/0.4 = 0.45."
+  },
+  {
+    "id": "",
+    "unit": 3,
+    "topic": "shutdown rule",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "A competitive firm has P = $10, AVC = $8, and ATC = $12. What should it do?",
+    "correct": "Continue producing to minimize losses.",
+    "wrongs": [
+      "Shut down immediately.",
+      "Decrease price to increase demand.",
+      "Produce only if P is above ATC."
+    ],
+    "why": "P is above AVC, so the firm covers variable cost and part of fixed cost, even though it has a loss."
+  },
+  {
+    "id": "",
+    "unit": 3,
+    "topic": "ATC",
+    "type": "formula",
+    "difficulty": "Easy",
+    "stem": "How do you calculate average total cost?",
+    "correct": "ATC = TC / Q.",
+    "wrongs": [
+      "ATC = MC + AVC.",
+      "ATC = AFC × Q.",
+      "ATC = AVC - AFC."
+    ],
+    "why": "Average total cost is total cost per unit of output."
+  },
+  {
+    "id": "",
+    "unit": 3,
+    "topic": "profit maximization",
+    "type": "concept",
+    "difficulty": "Easy",
+    "stem": "If MR = $50 and MC = $50, is the firm maximizing profit?",
+    "correct": "Yes, because MR equals MC.",
+    "wrongs": [
+      "No, it should always increase production.",
+      "No, it should always decrease production.",
+      "It depends only on total revenue."
+    ],
+    "why": "The profit-maximizing rule is MR = MC, assuming the firm should produce."
+  },
+  {
+    "id": "",
+    "unit": 3,
+    "topic": "constant returns to scale",
+    "type": "definition",
+    "difficulty": "Easy",
+    "stem": "Constant returns to scale occur when what happens?",
+    "correct": "Output increases in the same proportion as all inputs.",
+    "wrongs": [
+      "Output increases less than inputs.",
+      "Output increases more than inputs.",
+      "Input prices never change."
+    ],
+    "why": "Constant returns means doubling all inputs doubles output."
+  },
+  {
+    "id": "",
+    "unit": 3,
+    "topic": "long-run competition",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "In long-run perfect competition, firms earn what?",
+    "correct": "Zero economic profit, also called normal profit.",
+    "wrongs": [
+      "Positive economic profit forever.",
+      "Losses forever.",
+      "Price above marginal cost."
+    ],
+    "why": "Entry and exit drive P to minimum ATC, leaving zero economic profit."
+  },
+  {
+    "id": "",
+    "unit": 4,
+    "topic": "monopoly rule",
+    "type": "graph",
+    "difficulty": "Medium",
+    "stem": "A single-price monopolist maximizes profit by doing what?",
+    "correct": "Choose Q where MR = MC, then charge the price on demand.",
+    "wrongs": [
+      "Choose Q where demand equals MC and charge MC.",
+      "Choose the largest possible output.",
+      "Set price on the MR curve."
+    ],
+    "why": "The output decision uses MR = MC; price is read from the demand curve at that quantity."
+  },
+  {
+    "id": "",
+    "unit": 4,
+    "topic": "price discrimination",
+    "type": "definition",
+    "difficulty": "Medium",
+    "stem": "What must be true for price discrimination to work?",
+    "correct": "The firm has market power, can separate buyers, and can prevent resale.",
+    "wrongs": [
+      "The firm must be perfectly competitive.",
+      "All buyers must have the same willingness to pay.",
+      "The good must be a public good."
+    ],
+    "why": "Without market power and separation, different prices cannot be maintained."
+  },
+  {
+    "id": "",
+    "unit": 4,
+    "topic": "oligopoly",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "Why is oligopoly strategic?",
+    "correct": "Each firm’s best choice depends on rival firms’ reactions.",
+    "wrongs": [
+      "There are no barriers to entry.",
+      "All firms are price takers.",
+      "Products must be identical and unbranded."
+    ],
+    "why": "Oligopoly firms are interdependent, so game theory is often used."
+  },
+  {
+    "id": "",
+    "unit": 4,
+    "topic": "monopolistic competition",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "What happens to economic profit in monopolistic competition in the long run?",
+    "correct": "Entry drives economic profit to zero.",
+    "wrongs": [
+      "Firms earn monopoly profit forever.",
+      "Price equals marginal cost exactly.",
+      "Firms become price takers."
+    ],
+    "why": "Easy entry attracts firms until demand for each firm falls enough to eliminate economic profit."
+  },
+  {
+    "id": "",
+    "unit": 5,
+    "topic": "MRP",
+    "type": "formula",
+    "difficulty": "Easy",
+    "stem": "If a worker’s MP is 6 units and the product’s MR is $9, what is MRP?",
+    "correct": "$54",
+    "wrongs": [
+      "$15",
+      "$3",
+      "$1.50"
+    ],
+    "why": "MRP = MP × MR = 6 × 9 = 54."
+  },
+  {
+    "id": "",
+    "unit": 5,
+    "topic": "hiring rule",
+    "type": "concept",
+    "difficulty": "Easy",
+    "stem": "A profit-maximizing firm hires labor until what condition?",
+    "correct": "MRP = MRC.",
+    "wrongs": [
+      "MP = wage always.",
+      "TR = TC for every worker.",
+      "Wage = product price."
+    ],
+    "why": "Resource hiring uses marginal revenue product and marginal resource cost."
+  },
+  {
+    "id": "",
+    "unit": 5,
+    "topic": "derived demand",
+    "type": "definition",
+    "difficulty": "Easy",
+    "stem": "Labor demand is called derived demand because it depends on what?",
+    "correct": "Demand for the final goods workers help produce.",
+    "wrongs": [
+      "Workers’ desire for leisure only.",
+      "Government tax revenue.",
+      "The price of unrelated consumer goods only."
+    ],
+    "why": "Firms demand labor because labor helps produce output that can be sold."
+  },
+  {
+    "id": "",
+    "unit": 5,
+    "topic": "monopsony",
+    "type": "concept",
+    "difficulty": "Hard",
+    "stem": "Compared with a competitive labor market, a monopsony usually does what?",
+    "correct": "Hires fewer workers and pays a lower wage.",
+    "wrongs": [
+      "Hires more workers and pays a higher wage.",
+      "Has no control over wages.",
+      "Always pays exactly MRP to each worker."
+    ],
+    "why": "A monopsonist faces upward-sloping labor supply and MRC above the wage."
+  },
+  {
+    "id": "",
+    "unit": 5,
+    "topic": "least-cost rule",
+    "type": "formula",
+    "difficulty": "Medium",
+    "stem": "A firm minimizes cost across labor and capital when what is true?",
+    "correct": "MPL/PL = MPK/PK.",
+    "wrongs": [
+      "MPL = MPK regardless of prices.",
+      "PL = PK regardless of productivity.",
+      "MR = MC for every input."
+    ],
+    "why": "Least-cost production equalizes marginal product per dollar across inputs."
+  },
+  {
+    "id": "",
+    "unit": 6,
+    "topic": "negative externality",
+    "type": "graph",
+    "difficulty": "Medium",
+    "stem": "With a negative production externality, the unregulated market usually does what?",
+    "correct": "Overproduces because MSC is greater than MPC.",
+    "wrongs": [
+      "Underproduces because MSB is greater than MPB.",
+      "Produces the efficient output automatically.",
+      "Creates no deadweight loss."
+    ],
+    "why": "External costs mean private supply understates true social cost, so market quantity is too high."
+  },
+  {
+    "id": "",
+    "unit": 6,
+    "topic": "positive externality",
+    "type": "graph",
+    "difficulty": "Medium",
+    "stem": "With a positive consumption externality, the market usually does what?",
+    "correct": "Underproduces because MSB is greater than MPB.",
+    "wrongs": [
+      "Overproduces because MSC is above MPC.",
+      "Produces where MSC equals zero.",
+      "Eliminates consumer surplus."
+    ],
+    "why": "External benefits mean private demand understates social benefit."
+  },
+  {
+    "id": "",
+    "unit": 6,
+    "topic": "public goods",
+    "type": "definition",
+    "difficulty": "Easy",
+    "stem": "A public good is defined by which two features?",
+    "correct": "Nonrival and nonexcludable.",
+    "wrongs": [
+      "Rival and excludable.",
+      "Rival and nonexcludable.",
+      "Nonrival and excludable."
+    ],
+    "why": "Public goods can be consumed by one person without reducing another’s use and nonpayers are hard to exclude."
+  },
+  {
+    "id": "",
+    "unit": 6,
+    "topic": "common resources",
+    "type": "concept",
+    "difficulty": "Medium",
+    "stem": "The tragedy of the commons happens because common resources are what?",
+    "correct": "Rival and difficult to exclude users from.",
+    "wrongs": [
+      "Nonrival and excludable.",
+      "Always provided efficiently by private markets.",
+      "Only produced by monopolies."
+    ],
+    "why": "Individuals overuse common resources because they do not bear the full social cost."
+  },
+  {
+    "id": "",
+    "unit": 6,
+    "topic": "Coase theorem",
+    "type": "concept",
+    "difficulty": "Hard",
+    "stem": "The Coase theorem is most likely to work when what conditions hold?",
+    "correct": "Clear property rights and low transaction costs.",
+    "wrongs": [
+      "No property rights and many affected parties.",
+      "High transaction costs and hidden information.",
+      "Government owns every resource."
+    ],
+    "why": "Bargaining can solve externalities only when negotiation is practical and rights are clear."
+  }
+];
+
+
+  function buildLessons(unit) {
+    const raw = UNIT_LESSONS[String(unit.id)] || [];
+    return raw.map(item => ({ title: item[0], body: item[1], bullets: item[2] || [] }));
   }
   function unitExamples(unit) {
-    return [0,1,2,3,4].map(i => ({
-      title: `${unit.topics[i]} solved example`,
-      text: `Suppose a scenario changes ${unit.topics[i]}. First identify the affected curve or rule, then compare the original result with the new result. If numbers are given, compute the marginal or average value before choosing an answer.`,
-      solution: `The correct AP-style response names the model, shows the direction of change, and explains the incentive: ${unit.topics[i]} changes behavior because marginal benefit and marginal cost no longer match as before.`
-    }));
+    return UNIT_EXAMPLES[String(unit.id)] || [];
   }
   function flashcardsFor(unit) {
-    return unit.terms.slice(0, 10).map((term, i) => ({
+    return unit.terms.slice(0, 14).map((term) => ({
       front: term,
-      back: `${term} in Unit ${unit.id}: ${definitionFor(term, unit)} AP shortcut: connect it to ${unit.topics[i % unit.topics.length]}.`
+      back: `${definitionFor(term, unit)}\n\nExam shortcut: ${shortcutFor(term, unit)}`
     }));
   }
   function definitionFor(term, unit) {
-    const lower = term.toLowerCase();
-    if (lower.includes("elasticity")) return "a measure of responsiveness, usually percentage change in one variable divided by percentage change in another";
-    if (lower.includes("surplus")) return "net benefit from exchange, shown as an area on a market graph";
-    if (lower.includes("cost")) return "a production expense or sacrificed alternative used to evaluate decisions";
-    if (lower.includes("marginal")) return "the additional change caused by one more unit of an activity";
-    if (lower.includes("monopoly")) return "a market structure with one seller and barriers to entry";
-    if (lower.includes("externality")) return "a side effect on a third party that is not reflected in market prices";
-    if (lower.includes("demand")) return "the relationship between price and quantity buyers are willing and able to buy";
-    if (lower.includes("supply")) return "the relationship between price and quantity sellers are willing and able to sell";
-    return `an important ${unit.title.toLowerCase()} concept connected to ${unit.topics[0]} and AP-style marginal reasoning`;
+    return TERM_DEFS[term] || `${term}: a Unit ${unit?.id || ""} concept. Study it by connecting the definition to the graph, formula, or decision rule used in that unit.`;
+  }
+  function shortcutFor(term, unit) {
+    const t = term.toLowerCase();
+    if (t.includes("quantity demanded") || t.includes("quantity supplied")) return "Own-price change = movement along the curve.";
+    if (t.includes("demand") || t.includes("supply")) return "Non-price factor = whole curve shifts.";
+    if (t.includes("elasticity")) return "Use percent changes and interpret the sign and size.";
+    if (t.includes("marginal") || t.includes("profit")) return "Use the marginal rule: keep going while added benefit/revenue is at least added cost.";
+    if (t.includes("externality")) return "Compare private curves with social curves: efficient quantity is where MSB = MSC.";
+    if (t.includes("advantage")) return "Absolute = productivity; comparative = lower opportunity cost.";
+    if (t.includes("ceiling")) return "Binding only below equilibrium; creates shortage.";
+    if (t.includes("floor")) return "Binding only above equilibrium; creates surplus.";
+    if (t.includes("monopoly")) return "Choose Q at MR = MC; price comes from demand.";
+    return `Connect it to ${unit?.topics?.[0] || "the model"} and explain cause → effect.`;
   }
 
-  function makeQuestion(unit, i) {
-    const topic = unit.topics[i % unit.topics.length];
-    const n = unit.numbers[i % unit.numbers.length];
-    const typeCycle = ["definition","graph","calculation","concept","formula"];
-    const type = typeCycle[i % typeCycle.length];
-    const difficulty = ["Easy","Medium","Hard","AP-style challenge"][i % 4];
-    let stem, correct, choices;
-    if (type === "definition") {
-      const term = unit.terms[i % unit.terms.length];
-      stem = `Unit ${unit.id}: Which statement best describes ${term}?`;
-      correct = definitionFor(term, unit);
-      choices = [correct, `a rule saying price always rises when ${topic} changes`, `a government policy that eliminates all trade-offs`, `a graph label used only for macroeconomics`];
-    } else if (type === "calculation") {
-      stem = `A Unit ${unit.id} problem gives an initial value of ${n} and a new value of ${n + 6}. What is the best first step for a calculation question about ${topic}?`;
-      correct = `Find the change, then divide by the relevant base or quantity required by the formula.`;
-      choices = [correct, "Ignore units because AP Micro never uses units.", "Choose the largest number because marginal values are always larger.", "Average the answer choices before reading the graph."];
-    } else if (type === "graph") {
-      stem = `On a graph question about ${topic}, what should you do before explaining the result?`;
-      correct = "Label axes, curves, the original outcome, and the new outcome or shifted curve.";
-      choices = [correct, "Erase the original equilibrium so only the final answer is visible.", "Put price on the horizontal axis and quantity on the vertical axis.", "Assume every change shifts demand to the right."];
-    } else if (type === "formula") {
-      stem = `Which approach is most accurate for applying a formula involving ${topic}?`;
-      correct = "Write the formula, substitute values carefully, and interpret the economic meaning.";
-      choices = [correct, "Use only total values even when the question asks for marginal values.", "Treat all percentages as whole numbers without checking direction.", "Pick the answer with the most familiar vocabulary."];
-    } else {
-      stem = `A market or firm faces a change in ${topic}. Which reasoning is strongest?`;
-      correct = "Use marginal analysis: compare the additional benefit with the additional cost or revenue.";
-      choices = [correct, "Assume firms always maximize output rather than profit.", "Assume consumers ignore prices when preferences change.", "Use fairness alone as the economic decision rule."];
-    }
+  function makeDefinitionQuestion(unit, term, i) {
+    const correct = definitionFor(term, unit);
+    const wrongTerms = units.flatMap(u => u.terms).filter(x => x !== term && TERM_DEFS[x]).sort(() => Math.random() - 0.5).slice(0,3);
+    const wrongs = wrongTerms.map(w => TERM_DEFS[w]);
     return {
-      id: `u${unit.id}q${String(i+1).padStart(2,"0")}`,
+      id: `u${unit.id}def${String(i+1).padStart(2,"0")}`,
       unit: unit.id,
-      topic,
-      type,
-      difficulty,
-      stem,
-      choices: choices.map((text, idx) => ({
+      topic: term,
+      type: "definition",
+      difficulty: i < 8 ? "Easy" : i < 17 ? "Medium" : "Hard",
+      stem: `Unit ${unit.id}: Which definition best matches ${term}?`,
+      choices: [correct, ...wrongs].map((text, idx) => ({
         text,
         correct: idx === 0,
-        why: idx === 0 ? `Correct: this directly applies ${topic} using the Unit ${unit.id} model.` : `Not quite: this distractor misstates ${topic} or skips the model-based reasoning AP Micro expects.`
+        why: idx === 0 ? `Correct. ${term} means: ${correct}` : `Not this one. This definition belongs to a different concept; ${term} means: ${correct}`
       }))
     };
   }
-  const questionBank = units.flatMap(u => Array.from({ length: 20 }, (_, i) => makeQuestion(u, i)));
 
+  function makeHandQuestion(item, i) {
+    return {
+      id: `u${item.unit}app${String(i+1).padStart(2,"0")}`,
+      unit: item.unit,
+      topic: item.topic,
+      type: item.type,
+      difficulty: item.difficulty,
+      stem: item.stem,
+      choices: [item.correct, ...item.wrongs].map((text, idx) => ({
+        text,
+        correct: idx === 0,
+        why: idx === 0 ? `Correct. ${item.why}` : `Incorrect. ${item.why}`
+      }))
+    };
+  }
+
+  function makeQuestion(unit, i) {
+    const hand = HAND_QUESTIONS.filter(q => q.unit === unit.id);
+    if (i < hand.length) return makeHandQuestion(hand[i], i);
+    return makeDefinitionQuestion(unit, unit.terms[(i - hand.length) % unit.terms.length], i);
+  }
+  const questionBank = units.flatMap(u => Array.from({ length: Math.max(35, HAND_QUESTIONS.filter(q => q.unit === u.id).length + u.terms.length) }, (_, i) => makeQuestion(u, i)));
   function getStats() {
     const completedLessons = Object.keys(state.lessons).filter(k => state.lessons[k]).length;
     const totalLessons = units.length * 8;
@@ -599,7 +2017,7 @@
     $("#homeView").innerHTML = `
       <div class="hero">
         <div class="hero-panel">
-          <span class="pill">Premium offline study app</span>
+          <span class="pill">Premium offline study app</span><span class="pill">Built from OpenStax AP Micro scope</span>
           <h2>Master AP Microeconomics, one model at a time.</h2>
           <p>${motivation()} Study lessons, drill original quizzes, review mistakes, practice graphs, and track readiness across all six AP Micro units.</p>
           <div class="hero-actions">
@@ -616,7 +2034,7 @@
         </div>
       </div>
       <div class="section-title"><h2>Units 1-6</h2><span class="muted">Progress saves automatically in your browser</span></div>
-      <div class="grid unit-grid">${units.map(unitCard).join("")}</div>`;
+      <div class="grid unit-grid">${units.map(unitCard).join("")}</div><div class="lesson-block"><strong>Source basis:</strong> Definitions and scope were rebuilt around the OpenStax <em>Principles of Microeconomics for AP® Courses 2e</em> structure. Download for free at https://openstax.org/details/books/principles-microeconomics-ap-courses-2e.</div>`;
   }
   function statCard(a,b){ return `<div class="stat"><strong>${a}</strong><span>${b}</span></div>`; }
   function motivation() {
